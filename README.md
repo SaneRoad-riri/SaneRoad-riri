@@ -16,7 +16,8 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SaneRoad-riri/SaneRoad-riri/output/contributions-dark.svg"><img src="https://raw.githubusercontent.com/SaneRoad-riri/SaneRoad-riri/output/contributions.svg" width="100%" alt="Contributions drawn as a starry night sky: every star is a day I coded"></picture>
 
-<img src="https://komarev.com/ghpvc/?username=SaneRoad-riri&label=visitors&color=b79cff&style=flat-square" alt="Profile visitor count">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/visitor-dark.svg"><img src="assets/visitor.svg" width="300" alt="A little cloud waving: thanks for visiting!"></picture><br>
+<img src="https://komarev.com/ghpvc/?username=SaneRoad-riri&label=cloud%20friends&color=f7a8d0&style=pixel" alt="Number of profile visitors">
 
 <sub><a href="mailto:tausafarah@gmail.com">tausafarah@gmail.com</a> · Thanks for stopping by, have a lovely day</sub>
 
