@@ -16,6 +16,8 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SaneRoad-riri/SaneRoad-riri/output/contributions-dark.svg"><img src="https://raw.githubusercontent.com/SaneRoad-riri/SaneRoad-riri/output/contributions.svg" width="100%" alt="Contributions drawn as a starry night sky: every star is a day I coded"></picture>
 
+<img src="https://komarev.com/ghpvc/?username=SaneRoad-riri&label=visitors&color=b79cff&style=flat-square" alt="Profile visitor count">
+
 <sub><a href="mailto:tausafarah@gmail.com">tausafarah@gmail.com</a> · Thanks for stopping by, have a lovely day</sub>
 
 </div>
