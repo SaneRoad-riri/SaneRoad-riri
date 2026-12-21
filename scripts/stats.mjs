@@ -89,8 +89,16 @@ function langCard(u) {
   return card(440, 170, body, 'Top languages: ' + top.map(([n, s]) => `${n} ${(s / total * 100).toFixed(0)}%`).join(', '));
 }
 
+// Dark versions for GitHub's dark theme: same cards with a night palette.
+const DARK = [['#F4F0FF', '#17122B'], ['fill="#fff" fill-opacity=".5"', 'fill="#2A2147" fill-opacity=".6"'],
+  ['stroke-opacity=".9"', 'stroke-opacity=".14"'], ['#2A1D4D', '#F4EEFF'], ['#5E4D86', '#C9B8F0'], ['#3D2E66', '#DCD0FF'],
+  ['#E0D3FF', '#3B2D6B'], ['#D9C8FF', '#5B3FA8'], ['#FFD6EC', '#8A3E7A'], ['<g filter="url(#blur)">', '<g filter="url(#blur)" opacity=".5">']];
+const toDark = svg => DARK.reduce((s, [a, b]) => s.split(a).join(b), svg);
+
 const user = await load();
 mkdirSync(out, { recursive: true });
-writeFileSync(`${out}/stats.svg`, statsCard(user));
-writeFileSync(`${out}/languages.svg`, langCard(user));
-console.log('Wrote stats.svg and languages.svg');
+for (const [name, svg] of [['stats', statsCard(user)], ['languages', langCard(user)]]) {
+  writeFileSync(`${out}/${name}.svg`, svg);
+  writeFileSync(`${out}/${name}-dark.svg`, toDark(svg));
+}
+console.log('Wrote stats and languages cards, light and dark');
