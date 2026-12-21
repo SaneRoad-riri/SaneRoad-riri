@@ -14,7 +14,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SaneRoad-riri/SaneRoad-riri/output/stats-dark.svg"><img src="https://raw.githubusercontent.com/SaneRoad-riri/SaneRoad-riri/output/stats.svg" width="49%" alt="GitHub stats"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SaneRoad-riri/SaneRoad-riri/output/languages-dark.svg"><img src="https://raw.githubusercontent.com/SaneRoad-riri/SaneRoad-riri/output/languages.svg" width="49%" alt="Top languages"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SaneRoad-riri/SaneRoad-riri/output/contributions-dark.svg"><img src="https://raw.githubusercontent.com/SaneRoad-riri/SaneRoad-riri/output/contributions.svg" width="100%" alt="Contribution graph in pastel purple, with a little snake eating the squares"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SaneRoad-riri/SaneRoad-riri/output/contributions-dark.svg"><img src="https://raw.githubusercontent.com/SaneRoad-riri/SaneRoad-riri/output/contributions.svg" width="100%" alt="Contributions drawn as a starry night sky: every star is a day I coded"></picture>
 
 <sub><a href="mailto:tausafarah@gmail.com">tausafarah@gmail.com</a> · Thanks for stopping by, have a lovely day</sub>
 

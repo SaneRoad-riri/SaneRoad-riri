@@ -21,15 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Draw the pastel contribution graph
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/contributions.svg?color_snake=#6A48C0&color_dots=#EDE5FF,#D9C8FF,#B79CFF,#8F6FE0,#F7A8D0
-            dist/contributions-dark.svg?color_snake=#C9A8FF&color_dots=#221A3D,#3B2D6B,#6A4FB5,#A68BFF,#F7A8D0
-
-      - name: Draw the stats cards
+      - name: Draw the starry sky and stats cards
         run: node scripts/stats.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

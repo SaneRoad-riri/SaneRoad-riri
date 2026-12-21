@@ -89,6 +89,59 @@ function langCard(u) {
   return card(440, 170, body, 'Top languages: ' + top.map(([n, s]) => `${n} ${(s / total * 100).toFixed(0)}%`).join(', '));
 }
 
+// Starry night sky: one star per day, brighter and bigger on busier days.
+const SPARK = 'M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z';
+function skyCard(u, dark) {
+  const cal = u.contributionsCollection.contributionCalendar;
+  const weeks = cal.weeks;
+  const all = weeks.flatMap(w => w.contributionDays.map(d => d.contributionCount));
+  const max = Math.max(1, ...all);
+  const lv = c => (c === 0 ? 0 : c <= max * .15 ? 1 : c <= max * .35 ? 2 : c <= max * .6 ? 3 : 4);
+  const W = 900, H = 230, x0 = 44, dx = (W - 88) / Math.max(1, weeks.length - 1), y0 = 66, dy = 18;
+  const sky = dark ? ['#140E2B', '#2A1B52', '#3A2260'] : ['#9F86E6', '#C9A3E8', '#F2B8D6'];
+  const ink = dark ? '#F4EEFF' : '#FFFFFF', sub = dark ? '#C9B8F0' : '#FFF6FB';
+  const colors = ['#FFFFFF', '#FFFFFF', '#FFF1C9', '#FFD6EC', '#FFE38A'];
+  let stars = '', best = null, n = 0;
+  weeks.forEach((w, wi) => w.contributionDays.forEach((d, di) => {
+    const x = x0 + wi * dx, y = y0 + di * dy, l = lv(d.contributionCount);
+    const delay = ((wi * 7 + di) * 0.37 % 4).toFixed(2);
+    if (l === 0) stars += `<circle cx="${x.toFixed(1)}" cy="${y}" r="1.3" fill="${ink}" opacity=".3"/>`;
+    else {
+      const s = [0, 7, 10, 13, 17][l];
+      stars += `<g transform="translate(${(x - s / 2).toFixed(1)} ${y - s / 2})"><g class="tw" style="animation-delay:${delay}s"><path transform="scale(${(s / 24).toFixed(3)})" d="${SPARK}" fill="${colors[l]}"/></g></g>`;
+      n++;
+    }
+    if (!best || d.contributionCount > best.c) best = { c: d.contributionCount, x, y };
+  }));
+  const label = `Contributions as a starry sky: ${cal.totalContributions} contributions this year, ${n} starry days`;
+  const body = `
+<defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset=".55" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/></linearGradient>
+<radialGradient id="moon"><stop offset="0" stop-color="#FFF6D8"/><stop offset="1" stop-color="#FFE7A8"/></radialGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#sky)"/>
+<circle cx="${W - 60}" cy="38" r="16" fill="url(#moon)"/><circle cx="${W - 52}" cy="33" r="14" fill="${sky[1]}"/>
+<text x="44" y="42" font-size="19" font-weight="700" fill="${ink}">Contributions</text>
+<text x="190" y="42" font-size="14" fill="${sub}">${cal.totalContributions} this year · every star is a day I coded</text>
+${stars}
+<g transform="translate(${best ? best.x : 0} ${best ? best.y : 0})"><g class="shoot"><line x1="-60" y1="-20" x2="0" y2="0" stroke="#FFE38A" stroke-width="2.4" stroke-linecap="round"/></g></g>
+<g class="glide"><g transform="translate(0 ${H - 38}) scale(.5)"><ellipse cx="48" cy="38" rx="44" ry="19" fill="#fff"/><circle cx="32" cy="27" r="19" fill="#fff"/><circle cx="58" cy="22" r="22" fill="#fff"/><g class="blink"><circle cx="39" cy="36" r="3" fill="#2A1D4E"/><circle cx="57" cy="36" r="3" fill="#2A1D4E"/></g><path d="M44 42q4 4 8 0" stroke="#2A1D4E" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="31" cy="42" rx="5" ry="3" fill="#FFC2DF"/><ellipse cx="65" cy="42" rx="5" ry="3" fill="#FFC2DF"/></g></g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+<title>${esc(label)}</title>
+<style>
+text{font-family:${FONT}}
+.tw{animation:tw 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{50%{opacity:.35;transform:scale(.6) rotate(45deg)}}
+.shoot{animation:shoot 6s ease-in infinite;opacity:0}
+@keyframes shoot{0%{opacity:0;transform:translate(-200px,-70px)}4%{opacity:1}16%{opacity:0;transform:translate(0,0)}100%{opacity:0}}
+.glide{animation:glide 26s linear infinite}
+@keyframes glide{from{transform:translateX(-80px)}to{transform:translateX(${W + 20}px)}}
+.blink{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,46%,52%,100%{transform:none}49%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.shoot{opacity:0}}
+</style>
+<defs><clipPath id="c"><rect width="${W}" height="${H}" rx="30"/></clipPath></defs>
+<g clip-path="url(#c)">${body}</g></svg>`;
+}
+
 // Dark versions for GitHub's dark theme: same cards with a night palette.
 const DARK = [['#F4F0FF', '#17122B'], ['fill="#fff" fill-opacity=".5"', 'fill="#2A2147" fill-opacity=".6"'],
   ['stroke-opacity=".9"', 'stroke-opacity=".14"'], ['#2A1D4D', '#F4EEFF'], ['#5E4D86', '#C9B8F0'], ['#3D2E66', '#DCD0FF'],
@@ -97,8 +150,10 @@ const toDark = svg => DARK.reduce((s, [a, b]) => s.split(a).join(b), svg);
 
 const user = await load();
 mkdirSync(out, { recursive: true });
+writeFileSync(`${out}/contributions.svg`, skyCard(user, false));
+writeFileSync(`${out}/contributions-dark.svg`, skyCard(user, true));
 for (const [name, svg] of [['stats', statsCard(user)], ['languages', langCard(user)]]) {
   writeFileSync(`${out}/${name}.svg`, svg);
   writeFileSync(`${out}/${name}-dark.svg`, toDark(svg));
 }
-console.log('Wrote stats and languages cards, light and dark');
+console.log('Wrote sky, stats and languages cards, light and dark');
