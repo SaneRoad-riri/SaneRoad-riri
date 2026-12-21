@@ -95,19 +95,22 @@ function skyCard(u, dark) {
   const cal = u.contributionsCollection.contributionCalendar;
   const weeks = cal.weeks;
   const all = weeks.flatMap(w => w.contributionDays.map(d => d.contributionCount));
-  const max = Math.max(1, ...all);
-  const lv = c => (c === 0 ? 0 : c <= max * .15 ? 1 : c <= max * .35 ? 2 : c <= max * .6 ? 3 : 4);
-  const W = 900, H = 230, x0 = 44, dx = (W - 88) / Math.max(1, weeks.length - 1), y0 = 66, dy = 18;
+  // Levels by rank among the active days, so a quiet year still sparkles.
+  const active = all.filter(c => c > 0).sort((a, b) => a - b);
+  const q = f => active[Math.floor((active.length - 1) * f)] ?? 0;
+  const [q1, q2, q3] = [q(.25), q(.5), q(.75)];
+  const lv = c => (c === 0 ? 0 : c <= q1 ? 1 : c <= q2 ? 2 : c <= q3 ? 3 : 4);
+  const W = 900, H = 230, x0 = 44, dx = (W - 120) / Math.max(1, weeks.length - 1), y0 = 66, dy = 18;
   const sky = dark ? ['#140E2B', '#2A1B52', '#3A2260'] : ['#9F86E6', '#C9A3E8', '#F2B8D6'];
   const ink = dark ? '#F4EEFF' : '#FFFFFF', sub = dark ? '#C9B8F0' : '#FFF6FB';
-  const colors = ['#FFFFFF', '#FFFFFF', '#FFF1C9', '#FFD6EC', '#FFE38A'];
+  const colors = ['#FFFFFF', '#FFFFFF', '#FFD6EC', '#FFF1C9', '#FFE38A'];
   let stars = '', best = null, n = 0;
   weeks.forEach((w, wi) => w.contributionDays.forEach((d, di) => {
     const x = x0 + wi * dx, y = y0 + di * dy, l = lv(d.contributionCount);
     const delay = ((wi * 7 + di) * 0.37 % 4).toFixed(2);
     if (l === 0) stars += `<circle cx="${x.toFixed(1)}" cy="${y}" r="1.3" fill="${ink}" opacity=".3"/>`;
     else {
-      const s = [0, 7, 10, 13, 17][l];
+      const s = [0, 10, 12, 15, 19][l];
       stars += `<g transform="translate(${(x - s / 2).toFixed(1)} ${y - s / 2})"><g class="tw" style="animation-delay:${delay}s"><path transform="scale(${(s / 24).toFixed(3)})" d="${SPARK}" fill="${colors[l]}"/></g></g>`;
       n++;
     }
