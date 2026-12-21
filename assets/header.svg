@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-label="Farah Mae Tausa, Computer Engineering Student, Full-stack Web Developer, Artist and anime fan">
+<title>Farah Mae Tausa, Computer Engineering Student, Full-stack Web Developer, Artist and anime fan</title>
+<style>
+text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif}
+.blob{animation:drift 14s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.b2{animation-name:drift2;animation-duration:17s}
+@keyframes drift{50%{transform:translate(50px,26px) scale(1.15)}}
+@keyframes drift2{50%{transform:translate(-60px,18px) scale(.9)}}
+.tw{animation:tw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{50%{opacity:.25;transform:scale(.55) rotate(45deg)}}
+.in{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
+.role{opacity:0;animation:role 9s infinite}
+@keyframes role{0%{opacity:0;transform:translateY(10px)}5%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-10px)}}
+.bob{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion: reduce){.role:first-of-type{opacity:1}}
+</style>
+<defs><clipPath id="c"><rect width="900" height="260" rx="30"/></clipPath><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="63"/></filter>
+<filter id="sh" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#7C5CC4" flood-opacity=".16"/></filter></defs>
+<g clip-path="url(#c)"><rect width="900" height="260" fill="#F4F0FF"/><g filter="url(#blur)"><circle class="blob" cx="162" cy="26" r="378" fill="#D9C8FF" style="animation-delay:-0s"/><circle class="blob b2" cx="765" cy="130" r="342" fill="#FFD6EC" style="animation-delay:-3s"/><circle class="blob" cx="405" cy="260" r="315" fill="#D6ECFF" style="animation-delay:-6s"/></g>
+<rect x="1" y="1" width="898" height="258" rx="29" fill="#fff" fill-opacity=".5" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>
+
+<defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B79CFF"/><stop offset="1" stop-color="#F7A8D0"/></linearGradient></defs>
+<g class="in"><rect x="56" y="64" width="140" height="140" rx="42" fill="url(#tile)" filter="url(#sh)"/>
+<g transform="translate(80 104) scale(0.96)"><g class="bob"><ellipse cx="48" cy="38" rx="44" ry="19" fill="#fff"/><circle cx="32" cy="27" r="19" fill="#fff"/><circle cx="58" cy="22" r="22" fill="#fff"/><circle cx="39" cy="36" r="3" fill="#2A1D4D"/><circle cx="57" cy="36" r="3" fill="#2A1D4D"/><path d="M44 42q4 4 8 0" stroke="#2A1D4D" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="31" cy="42" rx="5" ry="3" fill="#FFC2DF"/><ellipse cx="65" cy="42" rx="5" ry="3" fill="#FFC2DF"/></g></g></g>
+<g class="in" style="animation-delay:.1s">
+<text x="250" y="96" font-size="16" font-weight="600" fill="#5E4D86">Cebu Institute of Technology – University</text>
+<text x="248" y="150" font-size="54" font-weight="800" letter-spacing="-1.8" fill="#2A1D4D">Farah Mae Tausa</text></g>
+<text class="role" x="250" y="186" font-size="22" font-weight="600" fill="#6A48C0" style="animation-delay:0s">Computer Engineering Student</text><text class="role" x="250" y="186" font-size="22" font-weight="600" fill="#6A48C0" style="animation-delay:3s">Full-stack Web Developer</text><text class="role" x="250" y="186" font-size="22" font-weight="600" fill="#6A48C0" style="animation-delay:6s">Artist and anime fan</text>
+<g class="tw" style="animation-delay:0s"><path transform="translate(820 40) scale(0.917)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#B79CFF"/></g><g class="tw" style="animation-delay:0.8s"><path transform="translate(770 200) scale(0.583)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#F7A8D0"/></g><g class="tw" style="animation-delay:1.4s"><path transform="translate(700 60) scale(0.500)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#8EC5FF"/></g><g class="tw" style="animation-delay:0.3s"><path transform="translate(190 214) scale(0.500)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#F5C451"/></g>
+</g></svg>

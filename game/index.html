@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Catcher</title>
+<meta name="description" content="Star Catcher: a tiny pastel browser game by Farah Mae Tausa. Guide the little cloud and catch the falling stars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #2A1D4D; --sub: #5E4D86; --acc: #6A48C0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: #F4F0FF;
+  color: var(--ink);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 16px; overflow: hidden;
+}
+.wrap {
+  position: relative; width: min(100%, 720px); aspect-ratio: 4 / 3;
+  border-radius: 28px; overflow: hidden;
+  box-shadow: 0 18px 50px rgba(124, 92, 196, .22);
+  border: 2px solid #fff;
+}
+canvas:focus { outline: none; }
+.wrap:has(canvas:focus-visible) { outline: 3px solid #F7A8D0; outline-offset: 3px; }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: none; }
+.hud {
+  position: absolute; inset: 14px 16px auto; display: flex; justify-content: space-between; align-items: center;
+  pointer-events: none; font-family: "Press Start 2P", monospace; font-size: 12px;
+}
+.pill { background: rgba(255,255,255,.7); backdrop-filter: blur(10px); padding: 8px 12px; border-radius: 999px; }
+.overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; text-align: center; padding: 24px;
+  background: rgba(244, 240, 255, .55); backdrop-filter: blur(6px);
+}
+.overlay[hidden] { display: none; }
+h1 { margin: 0; font-family: "Press Start 2P", monospace; font-size: clamp(20px, 5vw, 34px); line-height: 1.3; }
+.overlay p { margin: 0; color: var(--sub); max-width: 34ch; }
+button {
+  font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1; color: #fff; background: var(--acc);
+  border: 0; border-radius: 999px; padding: 14px 30px; min-height: 48px; cursor: pointer;
+  box-shadow: 0 10px 24px rgba(106, 72, 192, .35);
+}
+button:focus-visible { outline: 3px solid #F7A8D0; outline-offset: 3px; }
+.foot { font-size: 13px; color: var(--sub); text-align: center; }
+.foot a { color: var(--acc); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="c" tabindex="0" width="720" height="540" aria-label="Star Catcher game area"></canvas>
+  <div class="hud" aria-live="polite">
+    <span class="pill" id="score">0</span>
+    <span class="pill" id="lives">♥♥♥</span>
+  </div>
+  <div class="overlay" id="menu">
+    <h1>STAR CATCHER</h1>
+    <p id="msg">Guide the little cloud and catch the falling stars. Pink stars are worth 3. Dodge the rain drops!</p>
+    <p id="best"></p>
+    <button id="play">Play</button>
+    <p style="font-size:13px">Move with your mouse, finger, or the arrow keys. Press P to pause.</p>
+  </div>
+</div>
+<div class="foot">Made with love by <a href="https://github.com/SaneRoad-riri">Farah Mae Tausa</a></div>
+
+<script>
+{
+  const cv = document.getElementById('c');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const $ = id => document.getElementById(id);
+  const menu = $('menu'), msg = $('msg'), bestEl = $('best'), playBtn = $('play');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let best = 0;
+  try { best = +localStorage.getItem('starcatcher-best') || 0; } catch (e) {}
+  const showBest = () => { bestEl.textContent = best ? 'Best: ' + best : ''; };
+  showBest();
+
+  const cloud = { x: W / 2, y: H - 70, w: 110, tx: W / 2, happy: 0, sad: 0, blink: 0 };
+  let items = [], sparks = [], score = 0, lives = 3, t = 0, spawn = 0, running = false, paused = false, last = 0;
+  const keys = {};
+
+  const bgStars = Array.from({ length: 40 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + .6, p: Math.random() * 6 }));
+
+  function reset() {
+    items = []; sparks = []; score = 0; lives = 3; t = 0; spawn = 0;
+    cloud.x = cloud.tx = W / 2; updateHud();
+  }
+  function updateHud() {
+    $('score').textContent = score;
+    $('lives').textContent = '♥'.repeat(lives) + '♡'.repeat(3 - lives);
+  }
+
+  function star(x, y, r, color, rot) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * .48 : r;
+      ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+    }
+    ctx.closePath(); ctx.fillStyle = color; ctx.fill(); ctx.restore();
+  }
+  function drop(x, y, r) {
+    ctx.beginPath(); ctx.moveTo(x, y - r * 1.6);
+    ctx.quadraticCurveTo(x + r, y - r * .2, x + r, y + r * .3);
+    ctx.arc(x, y + r * .3, r, 0, Math.PI);
+    ctx.quadraticCurveTo(x - r, y - r * .2, x, y - r * 1.6);
+    ctx.fillStyle = '#8EA6D8'; ctx.fill();
+  }
+  function drawCloud() {
+    const { x, y } = cloud, s = cloud.w / 96;
+    const bob = reduce ? 0 : Math.sin(t * 4) * 3;
+    ctx.save(); ctx.translate(x - 48 * s, y - 30 * s + bob); ctx.scale(s, s);
+    ctx.shadowColor = 'rgba(124,92,196,.25)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.ellipse(48, 38, 44, 19, 0, 0, Math.PI * 2);
+    ctx.moveTo(51, 27); ctx.arc(32, 27, 19, 0, Math.PI * 2);
+    ctx.moveTo(80, 22); ctx.arc(58, 22, 22, 0, Math.PI * 2);
+    ctx.fill('nonzero');
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = '#2A1D4D';
+    const blink = cloud.blink > 0;
+    if (cloud.happy > 0) {
+      ctx.lineWidth = 2.4; ctx.strokeStyle = '#2A1D4D'; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(39, 37, 3.5, Math.PI, 0); ctx.stroke();
+      ctx.beginPath(); ctx.arc(57, 37, 3.5, Math.PI, 0); ctx.stroke();
+    } else if (blink) {
+      ctx.fillRect(36, 35, 6, 2); ctx.fillRect(54, 35, 6, 2);
+    } else {
+      ctx.beginPath(); ctx.arc(39, 36, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(57, 36, 3, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.lineWidth = 2.4; ctx.strokeStyle = '#2A1D4D'; ctx.lineCap = 'round'; ctx.beginPath();
+    if (cloud.sad > 0) { ctx.moveTo(44, 45); ctx.quadraticCurveTo(48, 41, 52, 45); }
+    else { ctx.moveTo(44, 42); ctx.quadraticCurveTo(48, cloud.happy > 0 ? 48 : 46, 52, 42); }
+    ctx.stroke();
+    ctx.fillStyle = '#FFC2DF';
+    ctx.beginPath(); ctx.ellipse(31, 42, 5, 3, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(65, 42, 5, 3, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawBg() {
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#E6DBFF'); g.addColorStop(.55, '#D6ECFF'); g.addColorStop(1, '#FFE0F0');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    for (const s of bgStars) {
+      ctx.globalAlpha = .35 + .35 * Math.sin(t * 2 + s.p);
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = 'rgba(255,255,255,.55)';
+    ctx.fillRect(0, H - 18, W, 18);
+  }
+
+  function spawnItem() {
+    const lvl = Math.min(t / 60, 1);
+    const r = Math.random();
+    const kind = r < .14 + lvl * .14 ? 'rain' : r < .26 + lvl * .14 ? 'pink' : 'gold';
+    items.push({
+      kind, x: 30 + Math.random() * (W - 60), y: -20,
+      vy: 120 + Math.random() * 60 + lvl * 170,
+      rot: Math.random() * 6, vr: (Math.random() - .5) * 3,
+      r: kind === 'pink' ? 14 : kind === 'rain' ? 9 : 16
+    });
+  }
+
+  function burst(x, y, color) {
+    for (let i = 0; i < 14; i++) {
+      const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 140;
+      sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, life: .6, color });
+    }
+  }
+
+  function step(dt) {
+    t += dt;
+    const speed = 520;
+    if (keys.ArrowLeft || keys.a) cloud.tx = cloud.x - speed * dt;
+    if (keys.ArrowRight || keys.d) cloud.tx = cloud.x + speed * dt;
+    cloud.tx = Math.max(cloud.w / 2, Math.min(W - cloud.w / 2, cloud.tx));
+    cloud.x += (cloud.tx - cloud.x) * Math.min(1, dt * 14);
+    cloud.happy -= dt; cloud.sad -= dt; cloud.blink -= dt;
+    if (Math.random() < dt * .35) cloud.blink = .12;
+
+    spawn -= dt;
+    if (spawn <= 0) { spawnItem(); spawn = Math.max(.32, .9 - t / 90); }
+
+    for (const it of items) {
+      it.y += it.vy * dt; it.rot += it.vr * dt;
+      const dx = Math.abs(it.x - cloud.x), dy = it.y - (cloud.y - 16);
+      if (!it.done && dx < cloud.w / 2 && dy > -14 && dy < 26) {
+        it.done = true;
+        if (it.kind === 'rain') { lives--; cloud.sad = .6; burst(it.x, it.y, '#8EA6D8'); }
+        else { score += it.kind === 'pink' ? 3 : 1; cloud.happy = .4; burst(it.x, it.y, it.kind === 'pink' ? '#F7A8D0' : '#F5C451'); }
+        updateHud();
+      }
+      if (!it.done && it.y > H + 20) {
+        it.done = true;
+        if (it.kind === 'gold') { lives--; cloud.sad = .6; updateHud(); }
+      }
+    }
+    items = items.filter(i => !i.done);
+    for (const s of sparks) { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 300 * dt; s.life -= dt; }
+    sparks = sparks.filter(s => s.life > 0);
+    if (lives <= 0) end();
+  }
+
+  function draw() {
+    drawBg();
+    for (const it of items) {
+      if (it.kind === 'rain') drop(it.x, it.y, it.r);
+      else star(it.x, it.y, it.r, it.kind === 'pink' ? '#F7A8D0' : '#F5C451', it.rot);
+    }
+    for (const s of sparks) {
+      ctx.globalAlpha = Math.max(0, s.life / .6);
+      star(s.x, s.y, 4, s.color, 0);
+    }
+    ctx.globalAlpha = 1;
+    drawCloud();
+  }
+
+  function loop(now) {
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    if (running && !paused) step(dt);
+    else t += dt * .3;
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  function start() {
+    reset(); running = true; paused = false; menu.hidden = true; cv.focus();
+  }
+  function end() {
+    running = false;
+    if (score > best) { best = score; try { localStorage.setItem('starcatcher-best', best); } catch (e) {} }
+    msg.textContent = 'You caught ' + score + ' point' + (score === 1 ? '' : 's') + ' of stardust!';
+    showBest(); playBtn.textContent = 'Play again'; menu.hidden = false; playBtn.focus();
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (running && paused) { paused = false; menu.hidden = true; cv.focus(); }
+    else start();
+  });
+  addEventListener('keydown', e => {
+    if (['ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
+    keys[e.key] = true;
+    if ((e.key === 'p' || e.key === 'P') && running) {
+      paused = !paused;
+      msg.textContent = 'Paused'; playBtn.textContent = 'Resume'; menu.hidden = !paused;
+    }
+    if (e.key === 'Enter' && !running) start();
+  });
+  addEventListener('keyup', e => { keys[e.key] = false; });
+  const move = e => {
+    const r = cv.getBoundingClientRect();
+    cloud.tx = (e.clientX - r.left) / r.width * W;
+  };
+  cv.addEventListener('pointermove', move);
+  cv.addEventListener('pointerdown', move);
+
+  requestAnimationFrame(loop);
+}
+</script>
+</body>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="110" viewBox="0 0 900 110" role="img" aria-label="Contact: tausafarah@gmail.com">
+<title>Contact: tausafarah@gmail.com</title>
+<style>
+text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif}
+.blob{animation:drift 14s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.b2{animation-name:drift2;animation-duration:17s}
+@keyframes drift{50%{transform:translate(50px,26px) scale(1.15)}}
+@keyframes drift2{50%{transform:translate(-60px,18px) scale(.9)}}
+.tw{animation:tw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{50%{opacity:.25;transform:scale(.55) rotate(45deg)}}
+.in{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="c"><rect width="900" height="110" rx="30"/></clipPath><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="63"/></filter>
+<filter id="sh" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#7C5CC4" flood-opacity=".16"/></filter></defs>
+<g clip-path="url(#c)"><rect width="900" height="110" fill="#F4F0FF"/><g filter="url(#blur)"><circle class="blob" cx="90" cy="55" r="225" fill="#FFD6EC" style="animation-delay:-0s"/><circle class="blob b2" cx="810" cy="55" r="225" fill="#D9C8FF" style="animation-delay:-3s"/></g>
+<rect x="1" y="1" width="898" height="108" rx="29" fill="#fff" fill-opacity=".5" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>
+<defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7A8D0"/><stop offset="1" stop-color="#B79CFF"/></linearGradient></defs>
+<g class="in"><rect x="32" y="27" width="56" height="56" rx="17" fill="url(#m)"/>
+<g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="45" y="42" width="30" height="24" rx="5"/><path d="M45 46l15 10 15-10"/></g>
+<text x="108" y="50" font-size="18" font-weight="700" fill="#2A1D4D">Contact</text>
+<text x="108" y="74" font-size="16" fill="#3D2E66">tausafarah@gmail.com</text>
+<path d="M854 45l10 10-10 10" fill="none" stroke="#9A88C4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="820" y="61" text-anchor="end" font-size="14" font-weight="600" fill="#6A48C0">Say hi</text></g></g></svg>
