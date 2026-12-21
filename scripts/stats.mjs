@@ -62,15 +62,15 @@ function statsCard(u) {
   const off = (C * (1 - pct)).toFixed(1);
   const body = `
 <style>@keyframes ring{from{stroke-dashoffset:${C.toFixed(1)}}}</style>
-<g transform="translate(96 110) rotate(-90)"><circle r="52" fill="none" stroke="#E0D3FF" stroke-width="14"/>
+<g transform="translate(96 85) rotate(-90)"><circle r="52" fill="none" stroke="#E0D3FF" stroke-width="14"/>
 <circle class="ring" r="52" fill="none" stroke="#B79CFF" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off}"/></g>
-<text x="96" y="108" text-anchor="middle" font-size="26" font-weight="800" fill="${INK}">${cal.totalContributions}</text>
-<text x="96" y="128" text-anchor="middle" font-size="12" font-weight="600" fill="${SUB}">this year</text>
-<text x="180" y="62" font-size="20" font-weight="700" fill="${INK}">GitHub stats</text>
-<text x="180" y="98" font-size="15" fill="#3D2E66">Active on ${active} of the last ${days.length} days</text>
-<text x="180" y="126" font-size="15" fill="#3D2E66">${u.repositories.totalCount} public repositories</text>
-<text x="180" y="154" font-size="15" fill="#3D2E66">Best day: ${bestDay} contribution${bestDay === 1 ? '' : 's'}</text>`;
-  return card(440, 220, body, `GitHub stats: ${cal.totalContributions} contributions this year, active on ${active} days, ${u.repositories.totalCount} public repositories, best day ${bestDay} contributions`);
+<text x="96" y="83" text-anchor="middle" font-size="26" font-weight="800" fill="${INK}">${cal.totalContributions}</text>
+<text x="96" y="103" text-anchor="middle" font-size="12" font-weight="600" fill="${SUB}">this year</text>
+<text x="180" y="50" font-size="19" font-weight="700" fill="${INK}">GitHub stats</text>
+<text x="180" y="82" font-size="15" fill="#3D2E66">Active on ${active} of the last ${days.length} days</text>
+<text x="180" y="108" font-size="15" fill="#3D2E66">${u.repositories.totalCount} public repositories</text>
+<text x="180" y="134" font-size="15" fill="#3D2E66">Best day: ${bestDay} contribution${bestDay === 1 ? '' : 's'}</text>`;
+  return card(440, 170, body, `GitHub stats: ${cal.totalContributions} contributions this year, active on ${active} days, ${u.repositories.totalCount} public repositories, best day ${bestDay} contributions`);
 }
 
 function langCard(u) {
@@ -79,14 +79,14 @@ function langCard(u) {
   const total = Object.values(sizes).reduce((a, b) => a + b, 0) || 1;
   const top = Object.entries(sizes).sort((a, b) => b[1] - a[1]).slice(0, 5);
   const rows = top.map(([name, size], i) => {
-    const p = size / total, y = 84 + i * 26;
+    const p = size / total, y = 68 + i * 21;
     return `<text x="32" y="${y + 5}" font-size="13" font-weight="600" fill="${INK}">${esc(name)}</text>
 <rect x="132" y="${y - 6}" width="230" height="10" rx="5" fill="#E0D3FF"/>
 <rect class="bar" x="132" y="${y - 6}" width="${Math.max(10, 230 * p).toFixed(1)}" height="10" rx="5" fill="${BAR_COLORS[i]}" style="animation-delay:${(.5 + i * .1).toFixed(1)}s"/>
 <text x="408" y="${y + 5}" text-anchor="end" font-size="12" font-weight="600" fill="${SUB}">${(p * 100).toFixed(0)}%</text>`;
   }).join('');
-  const body = `<text x="32" y="56" font-size="20" font-weight="700" fill="${INK}">Top languages</text>${rows || `<text x="32" y="96" font-size="14" fill="${SUB}">No public code yet</text>`}`;
-  return card(440, 220, body, 'Top languages: ' + top.map(([n, s]) => `${n} ${(s / total * 100).toFixed(0)}%`).join(', '));
+  const body = `<text x="32" y="42" font-size="19" font-weight="700" fill="${INK}">Top languages</text>${rows || `<text x="32" y="80" font-size="14" fill="${SUB}">No public code yet</text>`}`;
+  return card(440, 170, body, 'Top languages: ' + top.map(([n, s]) => `${n} ${(s / total * 100).toFixed(0)}%`).join(', '));
 }
 
 const user = await load();
