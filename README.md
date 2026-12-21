@@ -1,7 +1,7 @@
 <div align="center">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header.svg" width="100%" alt="Farah Mae Tausa, Cebu Institute of Technology – University. Computer Engineering Student, Full-stack Web Developer, Artist and anime fan. I design and build web apps end to end, from Figma to Supabase. Currently building Study Buddies. Email: tausafarah@gmail.com"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg"><img src="assets/skills.svg" width="100%" alt="Skills. Languages: JavaScript, TypeScript, HTML, CSS, C#, C. Web and backend: Supabase, Vercel, PWA, WebAssembly. Design and tools: Figma, Git, GitHub, Claude Code."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg"><img src="assets/skills.svg" width="100%" alt="Skills. Languages: JavaScript, TypeScript, HTML, CSS, C#, C. Web and backend: Supabase, Vercel, PWA, WebAssembly. Design and tools: Figma, Git, GitHub."></picture>
 
 <a href="https://github.com/SaneRoad-riri/study-buddies"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-study-buddies-dark.svg"><img src="assets/project-study-buddies.svg" width="32%" alt="Study Buddies: study platform for students"></picture></a>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-pip-journal-dark.svg"><img src="assets/project-pip-journal.svg" width="32%" alt="Pip Journal: offline-first journal PWA"></picture>
