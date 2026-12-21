@@ -10,15 +10,29 @@ text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI'
 @keyframes tw{50%{opacity:.25;transform:scale(.55) rotate(45deg)}}
 .in{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
-@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+.blink{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,46%,52%,100%{transform:none}49%{transform:scaleY(.1)}}
+.heart{animation:heart 3.6s ease-out infinite;opacity:0}
+@keyframes heart{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(12px,-46px) scale(1.1)}}
+.shoot{animation:shoot 7s ease-in infinite;opacity:0}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0)}3%{opacity:1}14%{opacity:0;transform:translate(520px,150px)}100%{opacity:0;transform:translate(520px,150px)}}
+.float{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+.wig{animation:wig 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wig{0%,80%,100%{transform:none}85%{transform:rotate(-8deg) scale(1.06)}90%{transform:rotate(7deg) scale(1.06)}95%{transform:rotate(-3deg)}}
+.spin{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drift{animation:driftx 22s linear infinite}
+@keyframes driftx{from{transform:translateX(-140px)}to{transform:translateX(1040px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.heart,.shoot{opacity:0}}
 </style>
 <defs><clipPath id="c"><rect width="290" height="104" rx="30"/></clipPath><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
 <filter id="sh" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#7C5CC4" flood-opacity=".16"/></filter></defs>
 <g clip-path="url(#c)"><rect width="290" height="104" fill="#F4F0FF"/><g filter="url(#blur)"><circle class="blob" cx="29" cy="10" r="130" fill="#B79CFF" style="animation-delay:-0s"/><circle class="blob b2" cx="276" cy="94" r="116" fill="#7C5CC4" style="animation-delay:-3s"/></g>
 <rect x="1" y="1" width="288" height="102" rx="29" fill="#fff" fill-opacity=".5" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B79CFF"/><stop offset="1" stop-color="#7C5CC4"/></linearGradient></defs>
-<g class="in" style="animation-delay:0.16s"><rect x="18" y="28" width="48" height="48" rx="14" fill="url(#g)" filter="url(#sh)"/>
-<text x="42" y="60" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L</text>
+<g class="in" style="animation-delay:0.16s"><g class="wig" style="animation-delay:1.0s"><rect x="18" y="28" width="48" height="48" rx="14" fill="url(#g)" filter="url(#sh)"/>
+<text x="42" y="60" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">L</text></g><g class="tw" style="animation-delay:0.8s"><path transform="translate(262 14) scale(0.500)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#B79CFF"/></g>
 <text x="80" y="40" font-size="16" font-weight="700" fill="#2A1D4D">LabTrack</text>
 <text x="80" y="61" font-size="13" fill="#3D2E66">Lab borrowing &amp; inventory</text>
 <text x="80" y="82" font-size="12" font-weight="600" fill="#6A48C0">TypeScript · Supabase</text></g></g></svg>

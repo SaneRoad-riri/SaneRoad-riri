@@ -10,7 +10,21 @@ text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI'
 @keyframes tw{50%{opacity:.25;transform:scale(.55) rotate(45deg)}}
 .in{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
-@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+.blink{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,46%,52%,100%{transform:none}49%{transform:scaleY(.1)}}
+.heart{animation:heart 3.6s ease-out infinite;opacity:0}
+@keyframes heart{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(12px,-46px) scale(1.1)}}
+.shoot{animation:shoot 7s ease-in infinite;opacity:0}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0)}3%{opacity:1}14%{opacity:0;transform:translate(520px,150px)}100%{opacity:0;transform:translate(520px,150px)}}
+.float{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+.wig{animation:wig 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wig{0%,80%,100%{transform:none}85%{transform:rotate(-8deg) scale(1.06)}90%{transform:rotate(7deg) scale(1.06)}95%{transform:rotate(-3deg)}}
+.spin{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drift{animation:driftx 22s linear infinite}
+@keyframes driftx{from{transform:translateX(-140px)}to{transform:translateX(1040px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.heart,.shoot{opacity:0}}
 
 .role{opacity:0;animation:role 9s infinite}
 @keyframes role{0%{opacity:0;transform:translateY(10px)}5%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-10px)}}
@@ -27,7 +41,7 @@ text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI'
 <defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B79CFF"/><stop offset="1" stop-color="#F7A8D0"/></linearGradient>
 <linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7A8D0"/><stop offset="1" stop-color="#B79CFF"/></linearGradient></defs>
 <g class="in"><rect x="40" y="40" width="112" height="112" rx="34" fill="url(#tile)" filter="url(#sh)"/>
-<g transform="translate(56 72) scale(0.84)"><g class="bob"><ellipse cx="48" cy="38" rx="44" ry="19" fill="#fff"/><circle cx="32" cy="27" r="19" fill="#fff"/><circle cx="58" cy="22" r="22" fill="#fff"/><circle cx="39" cy="36" r="3" fill="#2A1D4E"/><circle cx="57" cy="36" r="3" fill="#2A1D4E"/><path d="M44 42q4 4 8 0" stroke="#2A1D4E" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="31" cy="42" rx="5" ry="3" fill="#FFC2DF"/><ellipse cx="65" cy="42" rx="5" ry="3" fill="#FFC2DF"/></g></g></g>
+<g transform="translate(56 72) scale(0.84)"><g class="bob"><ellipse cx="48" cy="38" rx="44" ry="19" fill="#fff"/><circle cx="32" cy="27" r="19" fill="#fff"/><circle cx="58" cy="22" r="22" fill="#fff"/><g class="blink"><circle cx="39" cy="36" r="3" fill="#2A1D4E"/><circle cx="57" cy="36" r="3" fill="#2A1D4E"/></g><path d="M44 42q4 4 8 0" stroke="#2A1D4E" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="31" cy="42" rx="5" ry="3" fill="#FFC2DF"/><ellipse cx="65" cy="42" rx="5" ry="3" fill="#FFC2DF"/></g></g></g>
 <g class="in" style="animation-delay:.1s">
 <text x="178" y="66" font-size="14" font-weight="600" fill="#C9B8F0">Cebu Institute of Technology – University</text>
 <text x="176" y="114" font-size="44" font-weight="800" letter-spacing="-1.5" fill="#F4EEFF">Farah Mae Tausa</text></g>
@@ -43,5 +57,5 @@ text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI'
 <g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="658" y="206" width="24" height="19" rx="4"/><path d="M658 209l12 8 12-8"/></g>
 <text x="704" y="212" font-size="14" font-weight="700" fill="#F4EEFF">Say hi</text>
 <text x="704" y="232" font-size="13" fill="#DCD0FF">tausafarah@gmail.com</text></g>
-<g class="tw" style="animation-delay:0s"><path transform="translate(600 34) scale(0.750)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#B79CFF"/></g><g class="tw" style="animation-delay:0.8s"><path transform="translate(590 160) scale(0.500)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#F7A8D0"/></g><g class="tw" style="animation-delay:0.3s"><path transform="translate(146 160) scale(0.500)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#F5C451"/></g>
+<g transform="translate(0 12) scale(0.7)"><g class="drift" style="animation-delay:-6s;opacity:0.55"><ellipse cx="30" cy="16" rx="28" ry="11" fill="#3B2D6B"/><circle cx="22" cy="11" r="11" fill="#3B2D6B"/><circle cx="38" cy="8" r="13" fill="#3B2D6B"/></g></g><g transform="translate(160 20)"><g class="shoot" style="animation-delay:1.5s;animation-duration:7s"><line x1="-46" y1="-14" x2="0" y2="0" stroke="#B79CFF" stroke-width="2.4" stroke-linecap="round" opacity=".9"/><path transform="translate(-7 -7) scale(.6)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#FFF1C9"/></g></g><g transform="translate(380 10)"><g class="shoot" style="animation-delay:5s;animation-duration:9s"><line x1="-46" y1="-14" x2="0" y2="0" stroke="#B79CFF" stroke-width="2.4" stroke-linecap="round" opacity=".9"/><path transform="translate(-7 -7) scale(.6)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#FFF1C9"/></g></g><g transform="translate(124 50)"><g class="heart" style="animation-delay:0.0s"><path transform="scale(0.50)" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#F7A8D0"/></g></g><g transform="translate(138 50)"><g class="heart" style="animation-delay:1.2s"><path transform="scale(0.42)" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#B79CFF"/></g></g><g transform="translate(152 50)"><g class="heart" style="animation-delay:2.4s"><path transform="scale(0.33)" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#FFB3C7"/></g></g><g class="tw" style="animation-delay:0s"><path transform="translate(600 34) scale(0.750)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#B79CFF"/></g><g class="tw" style="animation-delay:0.8s"><path transform="translate(590 160) scale(0.500)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#F7A8D0"/></g><g class="tw" style="animation-delay:0.3s"><path transform="translate(146 160) scale(0.500)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#F5C451"/></g>
 </g></svg>
