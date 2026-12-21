@@ -57,7 +57,7 @@ function statsCard(u) {
   const days = cal.weeks.flatMap(w => w.contributionDays);
   const active = days.filter(d => d.contributionCount > 0).length;
   const pct = days.length ? active / days.length : 0;
-  const stars = u.repositories.nodes.reduce((a, r) => a + r.stargazerCount, 0);
+  const bestDay = days.reduce((m, d) => Math.max(m, d.contributionCount), 0);
   const C = 2 * Math.PI * 52;
   const off = (C * (1 - pct)).toFixed(1);
   const body = `
@@ -69,8 +69,8 @@ function statsCard(u) {
 <text x="180" y="62" font-size="20" font-weight="700" fill="${INK}">GitHub stats</text>
 <text x="180" y="98" font-size="15" fill="#3D2E66">Active on ${active} of the last ${days.length} days</text>
 <text x="180" y="126" font-size="15" fill="#3D2E66">${u.repositories.totalCount} public repositories</text>
-<text x="180" y="154" font-size="15" fill="#3D2E66">${stars} star${stars === 1 ? '' : 's'} earned</text>`;
-  return card(440, 220, body, `GitHub stats: ${cal.totalContributions} contributions this year, active on ${active} days, ${u.repositories.totalCount} public repositories, ${stars} stars`);
+<text x="180" y="154" font-size="15" fill="#3D2E66">Best day: ${bestDay} contribution${bestDay === 1 ? '' : 's'}</text>`;
+  return card(440, 220, body, `GitHub stats: ${cal.totalContributions} contributions this year, active on ${active} days, ${u.repositories.totalCount} public repositories, best day ${bestDay} contributions`);
 }
 
 function langCard(u) {
