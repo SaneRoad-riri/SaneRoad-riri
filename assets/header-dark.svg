@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="290" viewBox="0 0 900 290" role="img" aria-label="Farah Mae Tausa, Cebu Institute of Technology – University. Computer Engineering Student, Full-stack Web Developer, Artist and anime fan. I design and build web apps end to end, from Figma to Supabase. Currently building Study Buddies. Email: tausafarah@gmail.com">
+<title>Farah Mae Tausa, Cebu Institute of Technology – University. Computer Engineering Student, Full-stack Web Developer, Artist and anime fan. I design and build web apps end to end, from Figma to Supabase. Currently building Study Buddies. Email: tausafarah@gmail.com</title>
+<style>
+text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif}
+.blob{animation:drift 14s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.b2{animation-name:drift2;animation-duration:17s}
+@keyframes drift{50%{transform:translate(50px,26px) scale(1.15)}}
+@keyframes drift2{50%{transform:translate(-60px,18px) scale(.9)}}
+.tw{animation:tw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{50%{opacity:.25;transform:scale(.55) rotate(45deg)}}
+.in{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
+.role{opacity:0;animation:role 9s infinite}
+@keyframes role{0%{opacity:0;transform:translateY(10px)}5%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-10px)}}
+.bob{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.pulse{animation:pulse 2s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+@media (prefers-reduced-motion: reduce){.role:first-of-type{opacity:1}}
+</style>
+<defs><clipPath id="c"><rect width="900" height="290" rx="30"/></clipPath><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="63"/></filter>
+<filter id="sh" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#7C5CC4" flood-opacity=".4"/></filter></defs>
+<g clip-path="url(#c)"><rect width="900" height="290" fill="#17122B"/><g filter="url(#blur)" opacity=".5"><circle class="blob" cx="162" cy="29" r="378" fill="#5B3FA8" style="animation-delay:-0s"/><circle class="blob b2" cx="765" cy="145" r="342" fill="#8A3E7A" style="animation-delay:-3s"/><circle class="blob" cx="405" cy="290" r="315" fill="#2E4F8A" style="animation-delay:-6s"/></g>
+<rect x="1" y="1" width="898" height="288" rx="29" fill="#2A2147" fill-opacity=".6" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
+
+<defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B79CFF"/><stop offset="1" stop-color="#F7A8D0"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7A8D0"/><stop offset="1" stop-color="#B79CFF"/></linearGradient></defs>
+<g class="in"><rect x="40" y="40" width="112" height="112" rx="34" fill="url(#tile)" filter="url(#sh)"/>
+<g transform="translate(56 72) scale(0.84)"><g class="bob"><ellipse cx="48" cy="38" rx="44" ry="19" fill="#fff"/><circle cx="32" cy="27" r="19" fill="#fff"/><circle cx="58" cy="22" r="22" fill="#fff"/><circle cx="39" cy="36" r="3" fill="#2A1D4E"/><circle cx="57" cy="36" r="3" fill="#2A1D4E"/><path d="M44 42q4 4 8 0" stroke="#2A1D4E" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="31" cy="42" rx="5" ry="3" fill="#FFC2DF"/><ellipse cx="65" cy="42" rx="5" ry="3" fill="#FFC2DF"/></g></g></g>
+<g class="in" style="animation-delay:.1s">
+<text x="178" y="66" font-size="14" font-weight="600" fill="#C9B8F0">Cebu Institute of Technology – University</text>
+<text x="176" y="114" font-size="44" font-weight="800" letter-spacing="-1.5" fill="#F4EEFF">Farah Mae Tausa</text></g>
+<text class="role" x="178" y="152" font-size="19" font-weight="600" fill="#C9A8FF" style="animation-delay:0s">Computer Engineering Student</text><text class="role" x="178" y="152" font-size="19" font-weight="600" fill="#C9A8FF" style="animation-delay:3s">Full-stack Web Developer</text><text class="role" x="178" y="152" font-size="19" font-weight="600" fill="#C9A8FF" style="animation-delay:6s">Artist and anime fan</text>
+<g class="in" style="animation-delay:.2s"><text x="44" y="214" font-size="15" fill="#DCD0FF">I design and build web apps end to end, from the interface in Figma</text><text x="44" y="238" font-size="15" fill="#DCD0FF">to the database in Supabase, with a focus on clean, accessible UX.</text><text x="44" y="262" font-size="15" fill="#DCD0FF">Outside of code, I enjoy drawing and anime.</text></g>
+<g class="in" style="animation-delay:.25s"><rect x="632" y="36" width="236" height="122" rx="22" fill="#ffffff" fill-opacity=".07"/>
+<circle class="pulse" cx="656" cy="64" r="5" fill="#7ED8AA"/><circle cx="656" cy="64" r="5" fill="#7ED8AA"/>
+<text x="670" y="69" font-size="13" font-weight="600" fill="#C9B8F0">Currently building</text>
+<text x="652" y="104" font-size="21" font-weight="700" fill="#F4EEFF">Study Buddies</text>
+<text x="652" y="132" font-size="14" fill="#DCD0FF">Study platform for students</text>
+<rect x="632" y="178" width="236" height="76" rx="22" fill="#ffffff" fill-opacity=".07"/>
+<rect x="648" y="194" width="44" height="44" rx="13" fill="url(#m)"/>
+<g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="658" y="206" width="24" height="19" rx="4"/><path d="M658 209l12 8 12-8"/></g>
+<text x="704" y="212" font-size="14" font-weight="700" fill="#F4EEFF">Say hi</text>
+<text x="704" y="232" font-size="13" fill="#DCD0FF">tausafarah@gmail.com</text></g>
+<g class="tw" style="animation-delay:0s"><path transform="translate(600 34) scale(0.750)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#B79CFF"/></g><g class="tw" style="animation-delay:0.8s"><path transform="translate(590 160) scale(0.500)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#F7A8D0"/></g><g class="tw" style="animation-delay:0.3s"><path transform="translate(146 160) scale(0.500)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#F5C451"/></g>
+</g></svg>
