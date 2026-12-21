@@ -55,8 +55,11 @@ ${body}</g></svg>`;
 function statsCard(u) {
   const cal = u.contributionsCollection.contributionCalendar;
   const days = cal.weeks.flatMap(w => w.contributionDays);
-  const active = days.filter(d => d.contributionCount > 0).length;
-  const pct = days.length ? active / days.length : 0;
+  // Ring: how many of the last 30 days had activity. Lines: longest streak and best day.
+  const recent = days.slice(-30);
+  const pct = recent.filter(d => d.contributionCount > 0).length / Math.max(1, recent.length);
+  let streak = 0, run = 0;
+  for (const d of days) { run = d.contributionCount > 0 ? run + 1 : 0; streak = Math.max(streak, run); }
   const bestDay = days.reduce((m, d) => Math.max(m, d.contributionCount), 0);
   const C = 2 * Math.PI * 52;
   const off = (C * (1 - pct)).toFixed(1);
@@ -67,10 +70,10 @@ function statsCard(u) {
 <text x="96" y="83" text-anchor="middle" font-size="26" font-weight="800" fill="${INK}">${cal.totalContributions}</text>
 <text x="96" y="103" text-anchor="middle" font-size="12" font-weight="600" fill="${SUB}">this year</text>
 <text x="180" y="50" font-size="19" font-weight="700" fill="${INK}">GitHub stats</text>
-<text x="180" y="82" font-size="15" fill="#3D2E66">Active on ${active} of the last ${days.length} days</text>
+<text x="180" y="82" font-size="15" fill="#3D2E66">Longest streak: ${streak} day${streak === 1 ? '' : 's'}</text>
 <text x="180" y="108" font-size="15" fill="#3D2E66">${u.repositories.totalCount} public repositories</text>
 <text x="180" y="134" font-size="15" fill="#3D2E66">Best day: ${bestDay} contribution${bestDay === 1 ? '' : 's'}</text>`;
-  return card(440, 170, body, `GitHub stats: ${cal.totalContributions} contributions this year, active on ${active} days, ${u.repositories.totalCount} public repositories, best day ${bestDay} contributions`);
+  return card(440, 170, body, `GitHub stats: ${cal.totalContributions} contributions this year, longest streak ${streak} days, ring shows activity in the last 30 days, ${u.repositories.totalCount} public repositories, best day ${bestDay} contributions`);
 }
 
 function langCard(u) {

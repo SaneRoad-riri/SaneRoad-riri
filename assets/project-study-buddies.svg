@@ -18,8 +18,8 @@ text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI'
 @keyframes shoot{0%{opacity:0;transform:translate(0,0)}3%{opacity:1}14%{opacity:0;transform:translate(520px,150px)}100%{opacity:0;transform:translate(520px,150px)}}
 .float{animation:float 3.2s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-4px)}}
-.wig{animation:wig 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes wig{0%,80%,100%{transform:none}85%{transform:rotate(-8deg) scale(1.06)}90%{transform:rotate(7deg) scale(1.06)}95%{transform:rotate(-3deg)}}
+.wig{animation:wig 9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wig{0%,92%,100%{transform:none}94%{transform:rotate(-7deg) scale(1.05)}96%{transform:rotate(6deg) scale(1.05)}98%{transform:rotate(-2deg)}}
 .spin{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
 @keyframes spin{to{transform:rotate(360deg)}}
 .drift{animation:driftx 22s linear infinite}

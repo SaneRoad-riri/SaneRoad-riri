@@ -18,8 +18,8 @@ text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI'
 @keyframes shoot{0%{opacity:0;transform:translate(0,0)}3%{opacity:1}14%{opacity:0;transform:translate(520px,150px)}100%{opacity:0;transform:translate(520px,150px)}}
 .float{animation:float 3.2s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-4px)}}
-.wig{animation:wig 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes wig{0%,80%,100%{transform:none}85%{transform:rotate(-8deg) scale(1.06)}90%{transform:rotate(7deg) scale(1.06)}95%{transform:rotate(-3deg)}}
+.wig{animation:wig 9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wig{0%,92%,100%{transform:none}94%{transform:rotate(-7deg) scale(1.05)}96%{transform:rotate(6deg) scale(1.05)}98%{transform:rotate(-2deg)}}
 .spin{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
 @keyframes spin{to{transform:rotate(360deg)}}
 .drift{animation:driftx 22s linear infinite}
@@ -31,7 +31,7 @@ text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI'
 <g clip-path="url(#c)"><rect width="290" height="104" fill="#17122B"/><g filter="url(#blur)" opacity=".5"><circle class="blob" cx="29" cy="10" r="130" fill="#C9B3FF" style="animation-delay:-0s"/><circle class="blob b2" cx="276" cy="94" r="116" fill="#F7A8D0" style="animation-delay:-3s"/></g>
 <rect x="1" y="1" width="288" height="102" rx="29" fill="#2A2147" fill-opacity=".6" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B3FF"/><stop offset="1" stop-color="#F7A8D0"/></linearGradient></defs>
-<g class="in" style="animation-delay:0.40s"><g class="wig" style="animation-delay:2.5s"><rect x="18" y="28" width="48" height="48" rx="14" fill="url(#g)" filter="url(#sh)"/>
+<g class="in" style="animation-delay:0.40s"><g class="wig" style="animation-delay:7.5s"><rect x="18" y="28" width="48" height="48" rx="14" fill="url(#g)" filter="url(#sh)"/>
 <text x="42" y="60" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">D</text></g><g class="tw" style="animation-delay:2.0s"><path transform="translate(262 14) scale(0.500)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#C9B3FF"/></g>
 <text x="80" y="40" font-size="16" font-weight="700" fill="#F4EEFF">dormr</text>
 <text x="80" y="61" font-size="13" fill="#DCD0FF">Web app for dorm living</text>
