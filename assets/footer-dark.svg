@@ -1,5 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="290" height="104" viewBox="0 0 290 104" role="img" aria-label="dormr: Web app for dorm living. Built with Vercel.">
-<title>dormr: Web app for dorm living. Built with Vercel.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="70" viewBox="0 0 300 70" role="img" aria-label="A little cloud waving: thanks for visiting!"><title>Thanks for visiting!</title>
 <style>
 text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif}
 .blob{animation:drift 14s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -25,14 +24,7 @@ text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI'
 .drift{animation:driftx 22s linear infinite}
 @keyframes driftx{from{transform:translateX(-140px)}to{transform:translateX(1040px)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}.heart,.shoot{opacity:0}}
-</style>
-<defs><clipPath id="c"><rect width="290" height="104" rx="30"/></clipPath><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>
-<filter id="sh" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#7C5CC4" flood-opacity=".16"/></filter></defs>
-<g clip-path="url(#c)"><rect width="290" height="104" fill="#F4F0FF"/><g filter="url(#blur)"><circle class="blob" cx="29" cy="10" r="130" fill="#C9B3FF" style="animation-delay:-0s"/><circle class="blob b2" cx="276" cy="94" r="116" fill="#F7A8D0" style="animation-delay:-3s"/></g>
-<rect x="1" y="1" width="288" height="102" rx="29" fill="#fff" fill-opacity=".5" stroke="#fff" stroke-opacity=".9" stroke-width="2"/>
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B3FF"/><stop offset="1" stop-color="#F7A8D0"/></linearGradient></defs>
-<g class="in" style="animation-delay:0.40s"><g class="wig" style="animation-delay:7.5s"><rect x="18" y="28" width="48" height="48" rx="14" fill="url(#g)" filter="url(#sh)"/>
-<text x="42" y="60" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">D</text></g><g class="tw" style="animation-delay:2.0s"><path transform="translate(262 14) scale(0.500)" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#C9B3FF"/></g>
-<text x="80" y="40" font-size="16" font-weight="700" fill="#2A1D4D">dormr</text>
-<text x="80" y="61" font-size="13" fill="#3D2E66">Web app for dorm living</text>
-<text x="80" y="82" font-size="12" font-weight="600" fill="#6A48C0">Vercel</text></g></g></svg>
+.wave{animation:wave 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:20% 90%}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}75%{transform:rotate(14deg)}}</style><defs><filter id="fs" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#7C5CC4" flood-opacity=".35"/></filter></defs><g filter="url(#fs)"><g transform="translate(14 10) scale(0.55)"><g class="bob"><ellipse cx="48" cy="38" rx="44" ry="19" fill="#fff"/><circle cx="32" cy="27" r="19" fill="#fff"/><circle cx="58" cy="22" r="22" fill="#fff"/><g class="blink"><circle cx="39" cy="36" r="3" fill="#2A1D4E"/><circle cx="57" cy="36" r="3" fill="#2A1D4E"/></g><path d="M44 42q4 4 8 0" stroke="#2A1D4E" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="31" cy="42" rx="5" ry="3" fill="#FFC2DF"/><ellipse cx="65" cy="42" rx="5" ry="3" fill="#FFC2DF"/></g></g><g class="wave"><ellipse cx="66" cy="30" rx="6" ry="5" fill="#fff"/></g></g><g transform="translate(60 22)"><g class="heart" style="animation-delay:0.0s"><path transform="scale(0.50)" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#F7A8D0"/></g></g><g transform="translate(74 22)"><g class="heart" style="animation-delay:1.2s"><path transform="scale(0.42)" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#B79CFF"/></g></g>
+<text x="92" y="32" font-size="15" font-weight="700" fill="#F4EEFF">Thanks for visiting!</text>
+<text x="92" y="52" font-size="13" fill="#C9B8F0">You're one of my cloud friends</text></svg>
