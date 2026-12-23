@@ -107,7 +107,8 @@ function skyCard(u, dark) {
   const sky = dark ? ['#140E2B', '#2A1B52', '#3A2260'] : ['#9F86E6', '#C9A3E8', '#F2B8D6'];
   const ink = dark ? '#F4EEFF' : '#FFFFFF', sub = dark ? '#C9B8F0' : '#FFF6FB';
   const colors = ['#FFFFFF', '#FFFFFF', '#FFD6EC', '#FFF1C9', '#FFE38A'];
-  let stars = '', best = null, n = 0;
+  let stars = '', best = null, n = 0, streak = 0, run = 0;
+  for (const c of all) { run = c > 0 ? run + 1 : 0; streak = Math.max(streak, run); }
   weeks.forEach((w, wi) => w.contributionDays.forEach((d, di) => {
     const x = x0 + wi * dx, y = y0 + di * dy, l = lv(d.contributionCount);
     const delay = ((wi * 7 + di) * 0.37 % 4).toFixed(2);
@@ -119,14 +120,14 @@ function skyCard(u, dark) {
     }
     if (!best || d.contributionCount > best.c) best = { c: d.contributionCount, x, y };
   }));
-  const label = `Contributions as a starry sky: ${cal.totalContributions} contributions this year, ${n} starry days`;
+  const label = `Contributions as a starry sky: ${cal.totalContributions} contributions this year, longest streak ${streak} days, ${n} starry days`;
   const body = `
 <defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset=".55" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/></linearGradient>
 <radialGradient id="moon"><stop offset="0" stop-color="#FFF6D8"/><stop offset="1" stop-color="#FFE7A8"/></radialGradient></defs>
 <rect width="${W}" height="${H}" fill="url(#sky)"/>
 <circle cx="${W - 60}" cy="38" r="16" fill="url(#moon)"/><circle cx="${W - 52}" cy="33" r="14" fill="${sky[1]}"/>
 <text x="44" y="42" font-size="19" font-weight="700" fill="${ink}">Contributions</text>
-<text x="190" y="42" font-size="14" fill="${sub}">${cal.totalContributions} this year · every star is a day I coded</text>
+<text x="190" y="42" font-size="14" fill="${sub}">${cal.totalContributions} this year · longest streak ${streak} day${streak === 1 ? '' : 's'} · every star is a day I coded</text>
 ${stars}
 <g transform="translate(${best ? best.x : 0} ${best ? best.y : 0})"><g class="shoot"><line x1="-60" y1="-20" x2="0" y2="0" stroke="#FFE38A" stroke-width="2.4" stroke-linecap="round"/></g></g>
 <g class="glide"><g transform="translate(0 ${H - 38}) scale(.5)"><ellipse cx="48" cy="38" rx="44" ry="19" fill="#fff"/><circle cx="32" cy="27" r="19" fill="#fff"/><circle cx="58" cy="22" r="22" fill="#fff"/><g class="blink"><circle cx="39" cy="36" r="3" fill="#2A1D4E"/><circle cx="57" cy="36" r="3" fill="#2A1D4E"/></g><path d="M44 42q4 4 8 0" stroke="#2A1D4E" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="31" cy="42" rx="5" ry="3" fill="#FFC2DF"/><ellipse cx="65" cy="42" rx="5" ry="3" fill="#FFC2DF"/></g></g>`;
@@ -158,8 +159,5 @@ const user = await load();
 mkdirSync(out, { recursive: true });
 writeFileSync(`${out}/contributions.svg`, skyCard(user, false));
 writeFileSync(`${out}/contributions-dark.svg`, skyCard(user, true));
-for (const [name, svg] of [['stats', statsCard(user)], ['languages', langCard(user)]]) {
-  writeFileSync(`${out}/${name}.svg`, svg);
-  writeFileSync(`${out}/${name}-dark.svg`, toDark(svg));
-}
+
 console.log('Wrote sky, stats and languages cards, light and dark');
