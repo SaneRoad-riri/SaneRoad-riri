@@ -8,15 +8,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
-:root { --ink: #2A1D4D; --sub: #5E4D86; --acc: #6A48C0; }
+:root { --ink: #2A1D4D; --sub: #5E4D86; --acc: #6A48C0; --line: #E6DBFF; --card: rgba(255,255,255,.75); }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
+html, body { margin: 0; min-height: 100%; }
+body { min-height: 100vh; min-height: 100dvh; }
 body {
   background: #F4F0FF;
   color: var(--ink);
   font: 16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Helvetica, Arial, sans-serif;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 14px; padding: 16px; overflow: hidden;
+  gap: 14px; padding: 16px;
 }
 .wrap {
   position: relative; width: min(100%, 720px); aspect-ratio: 4 / 3;
@@ -45,6 +46,39 @@ button {
   border: 0; border-radius: 999px; padding: 14px 30px; min-height: 48px; cursor: pointer;
   box-shadow: 0 10px 24px rgba(106, 72, 192, .35);
 }
+#hint { font-size: 13px; }
+#save { display: flex; gap: 8px; width: min(100%, 320px); }
+#save[hidden] { display: none; }
+#save input {
+  flex: 1; min-width: 0; height: 44px; padding: 0 16px; font: inherit; color: var(--ink);
+  background: #fff; border: 2px solid var(--line); border-radius: 999px;
+}
+#save input:focus-visible { outline: 3px solid #F7A8D0; outline-offset: 1px; }
+#save button { min-height: 44px; padding: 0 20px; box-shadow: none; }
+button:disabled { opacity: .6; cursor: default; }
+.board {
+  width: min(100%, 720px); padding: 18px 20px; border-radius: 28px;
+  background: var(--card); border: 2px solid #fff; box-shadow: 0 18px 50px rgba(124, 92, 196, .14);
+}
+.board h2 { margin: 0 0 10px; font-size: 18px; }
+.board ol { list-style: none; margin: 0; padding: 0; }
+.board li { display: flex; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 12px; }
+.board li.me { background: var(--line); font-weight: 700; }
+.board .place { width: 2ch; color: var(--sub); font-variant-numeric: tabular-nums; }
+.board .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board .pts { font-weight: 700; color: var(--acc); font-variant-numeric: tabular-nums; }
+.board p { margin: 0; color: var(--sub); font-size: 14px; }
+.board p:empty { display: none; }
+@media (min-width: 1040px) {
+  body { flex-direction: row; align-items: center; gap: 24px; }
+  .board { width: 260px; }
+}
+@media (max-width: 480px) {
+  .overlay { gap: 8px; padding: 12px 16px; }
+  .overlay p { font-size: 13px; line-height: 1.35; }
+  h1 { font-size: 18px; }
+  #play { min-height: 44px; padding: 0 28px; }
+}
 button:focus-visible { outline: 3px solid #F7A8D0; outline-offset: 3px; }
 </style>
 </head>
@@ -59,10 +93,19 @@ button:focus-visible { outline: 3px solid #F7A8D0; outline-offset: 3px; }
     <h1>STAR CATCHER</h1>
     <p id="msg">Guide the little cloud and catch the falling stars. Pink stars are worth 3. Dodge the rain drops!</p>
     <p id="best"></p>
+    <form id="save" hidden>
+      <input id="name" maxlength="12" placeholder="Your nickname" aria-label="Your nickname" autocomplete="off" spellcheck="false" required>
+      <button id="saveBtn">Save</button>
+    </form>
     <button id="play">Play</button>
-    <p style="font-size:13px">Move with your mouse, finger, or the arrow keys. Press P to pause.</p>
+    <p id="hint">Move with your mouse, finger, or the arrow keys. Press P to pause.</p>
   </div>
 </div>
+<section class="board" aria-labelledby="boardTitle">
+  <h2 id="boardTitle">Leaderboard</h2>
+  <ol id="rows"></ol>
+  <p id="boardMsg" role="status">Loading scores...</p>
+</section>
 
 <script>
 {
@@ -77,6 +120,68 @@ button:focus-visible { outline: 3px solid #F7A8D0; outline-offset: 3px; }
   try { best = +localStorage.getItem('starcatcher-best') || 0; } catch (e) {}
   const showBest = () => { bestEl.textContent = best ? 'Best: ' + best : ''; };
   showBest();
+
+  // Shared leaderboard (see leaderboard.sql). The key is a public client key.
+  const API = 'https://nvetevfkpaebautvyenb.supabase.co/rest/v1/rpc/';
+  const KEY = 'sb_publishable_45-oF6FqGxl48o652Km6kw_360wl7l4';
+  const form = $('save'), nameEl = $('name'), saveBtn = $('saveBtn'), hint = $('hint'), boardMsg = $('boardMsg');
+  const store = {
+    get(k) { try { return localStorage.getItem('catcher-' + k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem('catcher-' + k, v); } catch (e) {} }
+  };
+  let player = store.get('player');
+  if (!player) { player = crypto.randomUUID(); store.set('player', player); }
+  let saved = +store.get('saved') || 0;
+  nameEl.value = store.get('name') || '';
+
+  async function rpc(fn, body) {
+    const res = await fetch(API + fn, {
+      method: 'POST', signal: AbortSignal.timeout(10000),
+      headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error(fn + ' ' + res.status);
+    return res.json();
+  }
+  async function loadBoard() {
+    try {
+      const top = await rpc('catcher_top', { p_player: player });
+      $('rows').replaceChildren(...top.map(r => {
+        const li = document.createElement('li');
+        if (r.me) li.className = 'me';
+        for (const [cls, text] of [['place', r.place], ['name', r.name], ['pts', r.score]]) {
+          const el = document.createElement('span');
+          el.className = cls; el.textContent = text; li.append(el);
+        }
+        return li;
+      }));
+      boardMsg.textContent = top.length ? '' : 'No scores yet. Be the first!';
+    } catch (e) {
+      boardMsg.textContent = "Scores couldn't load. Try again later.";
+    }
+  }
+  // Letters and numbers first, then spaces, dots, dashes and underscores (same rule as the database).
+  const validName = n => /^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,11}$/u.test(n);
+  nameEl.addEventListener('input', () => nameEl.setCustomValidity(''));
+  form.addEventListener('keydown', e => e.stopPropagation());
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = nameEl.value.trim(), points = score;
+    if (!validName(name)) {
+      nameEl.setCustomValidity('Use letters, numbers, spaces, dots or dashes, up to 12.');
+      nameEl.reportValidity(); return;
+    }
+    saveBtn.disabled = true;
+    try {
+      const place = await rpc('catcher_submit', { p_player: player, p_name: name, p_score: points });
+      saved = Math.max(saved, points); store.set('saved', saved); store.set('name', name);
+      if (!running) { form.hidden = true; msg.textContent = 'Saved! You are number ' + place + ' on the leaderboard.'; playBtn.focus(); }
+      loadBoard();
+    } catch (err) {
+      if (!running) msg.textContent = "Your score couldn't be saved. Try again in a minute.";
+    }
+    saveBtn.disabled = false;
+  });
+  loadBoard();
 
   const cloud = { x: W / 2, y: H - 70, w: 110, tx: W / 2, happy: 0, sad: 0, blink: 0 };
   let items = [], sparks = [], score = 0, lives = 3, t = 0, spawn = 0, running = false, paused = false, last = 0;
@@ -229,13 +334,13 @@ button:focus-visible { outline: 3px solid #F7A8D0; outline-offset: 3px; }
   }
 
   function start() {
-    reset(); running = true; paused = false; menu.hidden = true; cv.focus();
+    reset(); running = true; paused = false; menu.hidden = true; form.hidden = true; hint.hidden = true; cv.focus();
   }
   function end() {
     running = false;
     if (score > best) { best = score; try { localStorage.setItem('starcatcher-best', best); } catch (e) {} }
     msg.textContent = 'You caught ' + score + ' point' + (score === 1 ? '' : 's') + ' of stardust!';
-    showBest(); playBtn.textContent = 'Play again'; menu.hidden = false; playBtn.focus();
+    showBest(); playBtn.textContent = 'Play again'; form.hidden = score <= saved; menu.hidden = false; playBtn.focus();
   }
 
   playBtn.addEventListener('click', () => {
