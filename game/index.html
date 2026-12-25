@@ -293,12 +293,18 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
     if (dark) { g.addColorStop(0, '#0F1C2E'); g.addColorStop(1, '#16263D'); }
     else { g.addColorStop(0, '#FFFCF7'); g.addColorStop(.6, '#F6EEE2'); g.addColorStop(1, '#EEE2D2'); }
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = dark ? 'rgba(208,138,76,.16)' : 'rgba(184,115,58,.16)'; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = dark ? 'rgba(208,138,76,.24)' : 'rgba(184,115,58,.24)'; ctx.lineWidth = 1.6;
     const pulse = reduce ? 0 : Math.sin(t * .8) * 4;
     for (const k of fieldLines) {
       const rx = 52 * k + pulse, ry = 34 * k + pulse * .6;
+      // Dashed field lines that flow around each pole.
+      const flow = reduce ? 0 : t * 28;
+      ctx.setLineDash([6, 10]);
+      ctx.lineDashOffset = flow;
       ctx.beginPath(); ctx.ellipse(W / 2 - rx, H * .42, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineDashOffset = -flow;
       ctx.beginPath(); ctx.ellipse(W / 2 + rx, H * .42, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
     }
     ctx.fillStyle = dark ? 'rgba(255,255,255,.06)' : 'rgba(255,255,255,.6)';
     ctx.fillRect(0, H - 18, W, 18);
