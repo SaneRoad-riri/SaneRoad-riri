@@ -201,7 +201,7 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
   // Levels: every 10 points is a new level, up to 10. Early levels stay gentle.
   const MAX_LEVEL = 10, PER_LEVEL = 10;
-  let level = 1, levelFlash = 0, levelGift = false;
+  let level = 1, levelFlash = 0;
   const diff = () => (level - 1) / (MAX_LEVEL - 1);
 
   function reset() {
@@ -303,7 +303,7 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
     const kind = r < .08 + lvl * .16 ? 'rain' : r < .2 + lvl * .12 ? 'copper' : 'gold';
     items.push({
       kind, x: 50 + Math.random() * (W - 100), y: -20,
-      vy: 90 + Math.random() * 40 + lvl * 160,
+      vy: 90 + Math.random() * 40 + lvl * 340, // about 38 px/s faster every level
       rot: (Math.random() - .5) * .6, vr: (Math.random() - .5) * 1.2,
       r: kind === 'copper' ? 24 : kind === 'rain' ? 11 : 22
     });
@@ -328,7 +328,7 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
     if (Math.random() < dt * .2) cat.ear = .3;
 
     spawn -= dt;
-    if (spawn <= 0) { spawnItem(); spawn = 1.05 - diff() * .55; }
+    if (spawn <= 0) { spawnItem(); spawn = 1.05 - diff() * .7; }
 
     const top = cat.y - 50, bottom = cat.y + 24;
     for (const it of items) {
@@ -341,7 +341,7 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
         if (it.kind === 'rain') { lives--; cat.sad = .6; burst(it.x, it.y, '#7FA7D9'); }
         else { score += it.kind === 'copper' ? 3 : 1; cat.happy = .4; burst(it.x, it.y, it.kind === 'copper' ? '#D08A4C' : '#F5C451'); }
         const next = Math.min(MAX_LEVEL, 1 + Math.floor(score / PER_LEVEL));
-        if (next > level) { level = next; levelFlash = 1.6; levelGift = lives < 3; if (levelGift) lives++; cat.happy = .8; }
+        if (next > level) { level = next; levelFlash = 1.6; cat.happy = .8; }
         updateHud();
       }
       // Missing a spark is fine. Only rain drops cost a heart.
@@ -372,7 +372,7 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
       ctx.fillStyle = darkQ.matches ? '#F2C98A' : '#1F3A5F';
       ctx.fillText('LEVEL ' + level + '!', W / 2, H * .42);
       ctx.font = '13px "Press Start 2P", monospace'; ctx.fillStyle = darkQ.matches ? '#C9B79C' : '#5B6B82';
-      const note = level === MAX_LEVEL ? 'Max power!' : levelGift ? '+1 heart' : 'Faster sparks!';
+      const note = level === MAX_LEVEL ? 'Max power!' : 'Faster sparks!';
       ctx.fillText(note, W / 2, H * .42 + 34);
       ctx.restore();
     }
