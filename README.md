@@ -8,7 +8,7 @@
 
 <img src="assets/footer-v2.svg" width="100%" alt="Thanks for visiting!">
 
-<img src="https://komarev.com/ghpvc/?username=SaneRoad-riri&label=visitors&color=d08a4c&style=for-the-badge" alt="Number of profile visitors"><br>
+<img src="https://komarev.com/ghpvc/?username=SaneRoad-riri&label=profile%20views&color=d08a4c&style=for-the-badge" alt="Number of profile views"><br>
 <sub><a href="mailto:tausafarah@gmail.com">tausafarah@gmail.com</a></sub>
 
 </div>
