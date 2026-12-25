@@ -4,7 +4,7 @@
 
 <a href="https://saneroad-riri.github.io/SaneRoad-riri/game/"><img src="assets/game.svg" width="100%" alt="Star Catcher: a browser game built with JavaScript and HTML Canvas. Click to play."></a>
 
-<img src="https://raw.githubusercontent.com/SaneRoad-riri/SaneRoad-riri/output/contributions.svg" width="100%" alt="Contributions drawn as a starry night sky: every star is a day I coded">
+<img src="https://raw.githubusercontent.com/SaneRoad-riri/SaneRoad-riri/output/contributions.svg" width="100%" alt="Contribution graph: pastel purple squares, darker on days with more contributions">
 
 <img src="assets/footer.svg" width="100%" alt="A little cloud waving: thanks for visiting!">
 
