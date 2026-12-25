@@ -157,7 +157,17 @@ const toDark = svg => DARK.reduce((s, [a, b]) => s.split(a).join(b), svg);
 
 const user = await load();
 mkdirSync(out, { recursive: true });
-writeFileSync(`${out}/contributions.svg`, skyCard(user, false));
-writeFileSync(`${out}/contributions-dark.svg`, skyCard(user, true));
+// One image that follows the viewer's light or dark setting by itself.
+// (The GitHub mobile app mis-sizes <picture> elements, so the README uses plain <img>.)
+function combine(light, dark) {
+  const head = light.slice(0, light.indexOf('>', light.indexOf('<svg')) + 1);
+  const inner = svg => svg.slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.lastIndexOf('</svg>'));
+  const [, W, H] = head.match(/width="(\d+)" height="(\d+)"/);
+  const d = inner(dark).replace(/id="([^"]+)"/g, 'id="dk-$1"').replace(/url\(#([^)]+)\)/g, 'url(#dk-$1)');
+  return `${head}<style>.dk{display:none}@media (prefers-color-scheme: dark){.lt{display:none}.dk{display:inline}}</style>`
+    + `<svg class="lt" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${inner(light)}</svg>`
+    + `<svg class="dk" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${d}</svg></svg>`;
+}
+writeFileSync(`${out}/contributions.svg`, combine(skyCard(user, false), skyCard(user, true)));
 
 console.log('Wrote sky, stats and languages cards, light and dark');
