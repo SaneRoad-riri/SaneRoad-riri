@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="70" viewBox="0 0 300 70" role="img" aria-label="A little cloud waving: thanks for visiting!"><title>Thanks for visiting!</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="96" viewBox="0 0 900 96" role="img" aria-label="A little cloud waving: thanks for visiting!"><title>A little cloud waving: thanks for visiting!</title><style>.dk{display:none}@media (prefers-color-scheme: dark){.lt{display:none}.dk{display:inline}}</style><svg class="lt" width="900" height="96" viewBox="0 0 900 96"><title>Thanks for visiting!</title>
 <style>
 text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif}
 .blob{animation:drift 14s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -25,6 +25,37 @@ text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI'
 @keyframes driftx{from{transform:translateX(-140px)}to{transform:translateX(1040px)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}.heart,.shoot{opacity:0}}
 .wave{animation:wave 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:20% 90%}
-@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}75%{transform:rotate(14deg)}}</style><defs><filter id="fs" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#7C5CC4" flood-opacity=".35"/></filter></defs><g filter="url(#fs)"><g transform="translate(14 10) scale(0.55)"><g class="bob"><ellipse cx="48" cy="38" rx="44" ry="19" fill="#fff"/><circle cx="32" cy="27" r="19" fill="#fff"/><circle cx="58" cy="22" r="22" fill="#fff"/><g class="blink"><circle cx="39" cy="36" r="3" fill="#2A1D4E"/><circle cx="57" cy="36" r="3" fill="#2A1D4E"/></g><path d="M44 42q4 4 8 0" stroke="#2A1D4E" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="31" cy="42" rx="5" ry="3" fill="#FFC2DF"/><ellipse cx="65" cy="42" rx="5" ry="3" fill="#FFC2DF"/></g></g><g class="wave"><ellipse cx="66" cy="30" rx="6" ry="5" fill="#fff"/></g></g><g transform="translate(60 22)"><g class="heart" style="animation-delay:0.0s"><path transform="scale(0.50)" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#F7A8D0"/></g></g><g transform="translate(74 22)"><g class="heart" style="animation-delay:1.2s"><path transform="scale(0.42)" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#B79CFF"/></g></g>
-<text x="92" y="32" font-size="15" font-weight="700" fill="#2A1D4D">Thanks for visiting!</text>
-<text x="92" y="52" font-size="13" fill="#5E4D86">You're one of my cloud friends</text></svg>
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}75%{transform:rotate(14deg)}}</style><defs><filter id="fs" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#7C5CC4" flood-opacity=".35"/></filter></defs>
+<g transform="translate(300 18)"><g filter="url(#fs)"><g transform="translate(0 10) scale(0.62)"><g class="bob"><ellipse cx="48" cy="38" rx="44" ry="19" fill="#fff"/><circle cx="32" cy="27" r="19" fill="#fff"/><circle cx="58" cy="22" r="22" fill="#fff"/><g class="blink"><circle cx="39" cy="36" r="3" fill="#2A1D4E"/><circle cx="57" cy="36" r="3" fill="#2A1D4E"/></g><path d="M44 42q4 4 8 0" stroke="#2A1D4E" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="31" cy="42" rx="5" ry="3" fill="#FFC2DF"/><ellipse cx="65" cy="42" rx="5" ry="3" fill="#FFC2DF"/></g></g><g class="wave"><ellipse cx="62" cy="34" rx="7" ry="6" fill="#fff"/></g></g><g transform="translate(56 34)"><g class="heart" style="animation-delay:0.0s"><path transform="scale(0.50)" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#F7A8D0"/></g></g><g transform="translate(70 34)"><g class="heart" style="animation-delay:1.2s"><path transform="scale(0.42)" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#B79CFF"/></g></g>
+<text x="92" y="36" font-size="20" font-weight="700" fill="#2A1D4D">Thanks for visiting!</text>
+<text x="92" y="62" font-size="15" fill="#5E4D86">You're one of my cloud friends</text></g></svg><svg class="dk" width="900" height="96" viewBox="0 0 900 96"><title>Thanks for visiting!</title>
+<style>
+text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif}
+.blob{animation:drift 14s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.b2{animation-name:drift2;animation-duration:17s}
+@keyframes drift{50%{transform:translate(50px,26px) scale(1.15)}}
+@keyframes drift2{50%{transform:translate(-60px,18px) scale(.9)}}
+.tw{animation:tw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{50%{opacity:.25;transform:scale(.55) rotate(45deg)}}
+.in{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.blink{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,46%,52%,100%{transform:none}49%{transform:scaleY(.1)}}
+.heart{animation:heart 3.6s ease-out infinite;opacity:0}
+@keyframes heart{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(12px,-46px) scale(1.1)}}
+.shoot{animation:shoot 7s ease-in infinite;opacity:0}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0)}3%{opacity:1}14%{opacity:0;transform:translate(520px,150px)}100%{opacity:0;transform:translate(520px,150px)}}
+.float{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+.wig{animation:wig 9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wig{0%,92%,100%{transform:none}94%{transform:rotate(-7deg) scale(1.05)}96%{transform:rotate(6deg) scale(1.05)}98%{transform:rotate(-2deg)}}
+.spin{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drift{animation:driftx 22s linear infinite}
+@keyframes driftx{from{transform:translateX(-140px)}to{transform:translateX(1040px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.heart,.shoot{opacity:0}}
+.wave{animation:wave 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:20% 90%}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}75%{transform:rotate(14deg)}}</style><defs><filter id="dk-fs" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#7C5CC4" flood-opacity=".35"/></filter></defs>
+<g transform="translate(300 18)"><g filter="url(#dk-fs)"><g transform="translate(0 10) scale(0.62)"><g class="bob"><ellipse cx="48" cy="38" rx="44" ry="19" fill="#fff"/><circle cx="32" cy="27" r="19" fill="#fff"/><circle cx="58" cy="22" r="22" fill="#fff"/><g class="blink"><circle cx="39" cy="36" r="3" fill="#2A1D4E"/><circle cx="57" cy="36" r="3" fill="#2A1D4E"/></g><path d="M44 42q4 4 8 0" stroke="#2A1D4E" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="31" cy="42" rx="5" ry="3" fill="#FFC2DF"/><ellipse cx="65" cy="42" rx="5" ry="3" fill="#FFC2DF"/></g></g><g class="wave"><ellipse cx="62" cy="34" rx="7" ry="6" fill="#fff"/></g></g><g transform="translate(56 34)"><g class="heart" style="animation-delay:0.0s"><path transform="scale(0.50)" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#F7A8D0"/></g></g><g transform="translate(70 34)"><g class="heart" style="animation-delay:1.2s"><path transform="scale(0.42)" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3 1.7-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#B79CFF"/></g></g>
+<text x="92" y="36" font-size="20" font-weight="700" fill="#F4EEFF">Thanks for visiting!</text>
+<text x="92" y="62" font-size="15" fill="#C9B8F0">You're one of my cloud friends</text></g></svg></svg>
