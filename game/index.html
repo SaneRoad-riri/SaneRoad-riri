@@ -93,11 +93,12 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   <canvas id="c" tabindex="0" width="720" height="540" aria-label="Spark Catcher game area"></canvas>
   <div class="hud" aria-live="polite">
     <span class="pill" id="score">0</span>
+    <span class="pill" id="level">LV 1</span>
     <span class="pill" id="lives">♥♥♥</span>
   </div>
   <div class="overlay" id="menu">
     <h1>SPARK CATCHER</h1>
-    <p id="msg">Guide the ginger cat and catch the falling sparks. Copper sparks are worth 3. Dodge the rain drops!</p>
+    <p id="msg">Guide the ginger cat and catch the falling sparks. Copper sparks are worth 3. Dodge the rain drops! Every 10 points is a new level.</p>
     <p id="best"></p>
     <form id="save" hidden>
       <input id="name" maxlength="12" placeholder="Your nickname" aria-label="Your nickname" autocomplete="off" spellcheck="false" required>
@@ -191,19 +192,25 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   });
   loadBoard();
 
-  const cat = { x: W / 2, y: H - 64, w: 120, tx: W / 2, happy: 0, sad: 0, blink: 0, ear: 0 };
+  const cat = { x: W / 2, y: H - 50, w: 84, tx: W / 2, happy: 0, sad: 0, blink: 0, ear: 0 };
   let items = [], bits = [], score = 0, lives = 3, t = 0, spawn = 0, running = false, paused = false, last = 0;
   const keys = {};
 
   // Faint magnetic field lines behind everything.
   const fieldLines = Array.from({ length: 6 }, (_, k) => k + 1);
 
+  // Levels: every 10 points is a new level, up to 10. Early levels stay gentle.
+  const MAX_LEVEL = 10, PER_LEVEL = 10;
+  let level = 1, levelFlash = 0, levelGift = false;
+  const diff = () => (level - 1) / (MAX_LEVEL - 1);
+
   function reset() {
-    items = []; bits = []; score = 0; lives = 3; t = 0; spawn = 0;
+    items = []; bits = []; score = 0; lives = 3; t = 0; spawn = 0; level = 1; levelFlash = 0;
     cat.x = cat.tx = W / 2; updateHud();
   }
   function updateHud() {
     $('score').textContent = score;
+    $('level').textContent = 'LV ' + level;
     $('lives').textContent = '♥'.repeat(lives) + '♡'.repeat(3 - lives);
   }
 
@@ -291,12 +298,12 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   }
 
   function spawnItem() {
-    const lvl = Math.min(t / 90, 1);
+    const lvl = diff();
     const r = Math.random();
-    const kind = r < .12 + lvl * .1 ? 'rain' : r < .24 + lvl * .1 ? 'copper' : 'gold';
+    const kind = r < .08 + lvl * .16 ? 'rain' : r < .2 + lvl * .12 ? 'copper' : 'gold';
     items.push({
       kind, x: 50 + Math.random() * (W - 100), y: -20,
-      vy: 95 + Math.random() * 45 + lvl * 110,
+      vy: 90 + Math.random() * 40 + lvl * 160,
       rot: (Math.random() - .5) * .6, vr: (Math.random() - .5) * 1.2,
       r: kind === 'copper' ? 24 : kind === 'rain' ? 11 : 22
     });
@@ -321,18 +328,20 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
     if (Math.random() < dt * .2) cat.ear = .3;
 
     spawn -= dt;
-    if (spawn <= 0) { spawnItem(); spawn = Math.max(.5, 1 - t / 120); }
+    if (spawn <= 0) { spawnItem(); spawn = 1.05 - diff() * .55; }
 
-    const top = cat.y - 46, bottom = cat.y + 24;
+    const top = cat.y - 50, bottom = cat.y + 24;
     for (const it of items) {
       const prevY = it.y;
       it.y += it.vy * dt; it.rot += it.vr * dt;
       // Generous catch zone, checked across the whole frame so fast sparks never slip through.
-      const reach = cat.w / 2 + it.r * .6;
+      const reach = 60 + it.r * .6; // catch zone stays as wide as before, even with a smaller cat
       if (!it.done && Math.abs(it.x - cat.x) < reach && it.y + it.r > top && prevY - it.r < bottom) {
         it.done = true;
         if (it.kind === 'rain') { lives--; cat.sad = .6; burst(it.x, it.y, '#7FA7D9'); }
         else { score += it.kind === 'copper' ? 3 : 1; cat.happy = .4; burst(it.x, it.y, it.kind === 'copper' ? '#D08A4C' : '#F5C451'); }
+        const next = Math.min(MAX_LEVEL, 1 + Math.floor(score / PER_LEVEL));
+        if (next > level) { level = next; levelFlash = 1.6; levelGift = lives < 3; if (levelGift) lives++; cat.happy = .8; }
         updateHud();
       }
       // Missing a spark is fine. Only rain drops cost a heart.
@@ -341,6 +350,7 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
     items = items.filter(i => !i.done);
     for (const s of bits) { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 300 * dt; s.life -= dt; }
     bits = bits.filter(s => s.life > 0);
+    levelFlash -= dt;
     if (lives <= 0) end();
   }
 
@@ -356,6 +366,16 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
     }
     ctx.globalAlpha = 1;
     drawCat();
+    if (levelFlash > 0) {
+      ctx.save(); ctx.globalAlpha = Math.min(1, levelFlash * 1.5);
+      ctx.font = '28px "Press Start 2P", monospace'; ctx.textAlign = 'center';
+      ctx.fillStyle = darkQ.matches ? '#F2C98A' : '#1F3A5F';
+      ctx.fillText('LEVEL ' + level + '!', W / 2, H * .42);
+      ctx.font = '13px "Press Start 2P", monospace'; ctx.fillStyle = darkQ.matches ? '#C9B79C' : '#5B6B82';
+      const note = level === MAX_LEVEL ? 'Max power!' : levelGift ? '+1 heart' : 'Faster sparks!';
+      ctx.fillText(note, W / 2, H * .42 + 34);
+      ctx.restore();
+    }
   }
 
   function loop(now) {
@@ -372,7 +392,7 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   function end() {
     running = false;
     if (score > best) { best = score; try { localStorage.setItem('starcatcher-best', best); } catch (e) {} }
-    msg.textContent = 'You caught ' + score + ' spark' + (score === 1 ? '' : 's') + ' of energy!';
+    msg.textContent = 'You reached level ' + level + ' with ' + score + ' spark' + (score === 1 ? '' : 's') + ' of energy!';
     showBest(); playBtn.textContent = 'Play again'; form.hidden = score <= saved; menu.hidden = false;
     playBtn.focus();
   }
