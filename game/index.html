@@ -39,6 +39,11 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
   pointer-events: none; font-family: "Press Start 2P", monospace; font-size: 12px;
 }
 .pill { background: var(--card); backdrop-filter: blur(10px); padding: 8px 12px; border-radius: 999px; }
+#score { font-size: 16px; padding: 9px 14px; color: var(--acc); }
+#score small { font-size: 9px; color: var(--sub); vertical-align: 2px; }
+.bump { animation: bump .25s ease-out; }
+@keyframes bump { 50% { transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce) { .bump { animation: none; } }
 .overlay {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 14px; text-align: center; padding: 24px;
@@ -92,7 +97,7 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 <div class="wrap">
   <canvas id="c" tabindex="0" width="720" height="540" aria-label="Spark Catcher game area"></canvas>
   <div class="hud" aria-live="polite">
-    <span class="pill" id="score">0</span>
+    <span class="pill" id="score"><small>SCORE</small> 0</span>
     <span class="pill" id="level">LV 1</span>
     <span class="pill" id="lives">♥♥♥</span>
   </div>
@@ -209,7 +214,9 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
     cat.x = cat.tx = W / 2; updateHud();
   }
   function updateHud() {
-    $('score').textContent = score;
+    const sc = $('score');
+    if (sc.dataset.v !== String(score)) { sc.dataset.v = score; sc.classList.remove('bump'); void sc.offsetWidth; sc.classList.add('bump'); }
+    sc.innerHTML = '<small>SCORE</small> ' + score;
     $('level').textContent = 'LV ' + level;
     $('lives').textContent = '♥'.repeat(lives) + '♡'.repeat(3 - lives);
   }
