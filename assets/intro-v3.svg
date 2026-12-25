@@ -40,7 +40,7 @@ text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI'
 
 <defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFF4EA"/></linearGradient>
 <linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9B872"/><stop offset="1" stop-color="#D08A4C"/></linearGradient></defs>
-<g class="in"><rect x="40" y="40" width="112" height="112" rx="34" fill="url(#tile)" filter="url(#sh)"/>
+<g><rect x="40" y="40" width="112" height="112" rx="34" fill="url(#tile)" filter="url(#sh)"/>
 <defs><linearGradient id="mg" gradientUnits="userSpaceOnUse" x1="15" y1="15" x2="85" y2="85"><stop offset="0" stop-color="#E9B872"/><stop offset=".6" stop-color="#C07A36"/><stop offset="1" stop-color="#8E4F1E"/></linearGradient></defs><g transform="translate(38 36) scale(1.15)"><text x="46" y="76" text-anchor="middle" style="font-family:PFI" font-size="76" fill="url(#mg)">F</text><g transform="translate(78 6) scale(.62)"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#E9B872"/></g></g></g>
 <g class="in" style="animation-delay:.1s">
 <text x="178" y="66" font-size="14" font-weight="600" fill="#5B6B82">Cebu Institute of Technology – University</text>
@@ -99,7 +99,7 @@ text{font-family:-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI'
 
 <defs><linearGradient id="dk-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16263D"/><stop offset="1" stop-color="#1E3350"/></linearGradient>
 <linearGradient id="dk-m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9B872"/><stop offset="1" stop-color="#D08A4C"/></linearGradient></defs>
-<g class="in"><rect x="40" y="40" width="112" height="112" rx="34" fill="url(#dk-tile)" filter="url(#dk-sh)"/>
+<g><rect x="40" y="40" width="112" height="112" rx="34" fill="url(#dk-tile)" filter="url(#dk-sh)"/>
 <defs><linearGradient id="dk-mg" gradientUnits="userSpaceOnUse" x1="15" y1="15" x2="85" y2="85"><stop offset="0" stop-color="#E9B872"/><stop offset=".6" stop-color="#C07A36"/><stop offset="1" stop-color="#8E4F1E"/></linearGradient></defs><g transform="translate(38 36) scale(1.15)"><text x="46" y="76" text-anchor="middle" style="font-family:PFI" font-size="76" fill="url(#dk-mg)">F</text><g transform="translate(78 6) scale(.62)"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#E9B872"/></g></g></g>
 <g class="in" style="animation-delay:.1s">
 <text x="178" y="66" font-size="14" font-weight="600" fill="#C9B79C">Cebu Institute of Technology – University</text>
