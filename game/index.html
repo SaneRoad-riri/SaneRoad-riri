@@ -3,16 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Star Catcher</title>
-<meta name="description" content="Star Catcher: a tiny pastel browser game by Farah Mae Tausa. Guide the little cloud and catch the falling stars.">
+<title>Spark Catcher</title>
+<meta name="description" content="Spark Catcher: a tiny browser game by Farah Mae Tausa. Guide the ginger cat and catch the falling sparks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
-:root { --ink: #2A1D4D; --sub: #5E4D86; --acc: #6A48C0; }
+:root {
+  --ink: #1B2A41; --sub: #5B6B82; --acc: #1F3A5F; --line: #EBDCC6; --card: rgba(255,255,255,.72);
+  --page: #FBF6EE; --shadow: rgba(142, 79, 30, .22); --focus: #E9B872;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #F3F6FB; --sub: #C9B79C; --acc: #D08A4C; --line: #2A3F5E; --card: rgba(22,38,61,.72); --page: #0E1A2B; --shadow: rgba(0,0,0,.45); }
+}
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body {
-  background: #F4F0FF;
+  background: var(--page);
   color: var(--ink);
   font: 16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Helvetica, Arial, sans-serif;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -21,21 +27,21 @@ body {
 .wrap {
   position: relative; width: min(100%, 720px); aspect-ratio: 4 / 3;
   border-radius: 28px; overflow: hidden;
-  box-shadow: 0 18px 50px rgba(124, 92, 196, .22);
-  border: 2px solid #fff;
+  box-shadow: 0 18px 50px var(--shadow);
+  border: 2px solid var(--line);
 }
 canvas:focus { outline: none; }
-.wrap:has(canvas:focus-visible) { outline: 3px solid #F7A8D0; outline-offset: 3px; }
+.wrap:has(canvas:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
 canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: none; }
 .hud {
   position: absolute; inset: 14px 16px auto; display: flex; justify-content: space-between; align-items: center;
   pointer-events: none; font-family: "Press Start 2P", monospace; font-size: 12px;
 }
-.pill { background: rgba(255,255,255,.7); backdrop-filter: blur(10px); padding: 8px 12px; border-radius: 999px; }
+.pill { background: var(--card); backdrop-filter: blur(10px); padding: 8px 12px; border-radius: 999px; }
 .overlay {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 14px; text-align: center; padding: 24px;
-  background: rgba(244, 240, 255, .55); backdrop-filter: blur(6px);
+  background: color-mix(in srgb, var(--page) 55%, transparent); backdrop-filter: blur(6px);
 }
 .overlay[hidden] { display: none; }
 h1 { margin: 0; font-family: "Press Start 2P", monospace; font-size: clamp(20px, 5vw, 34px); line-height: 1.3; }
@@ -43,21 +49,27 @@ h1 { margin: 0; font-family: "Press Start 2P", monospace; font-size: clamp(20px,
 button {
   font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1; color: #fff; background: var(--acc);
   border: 0; border-radius: 999px; padding: 14px 30px; min-height: 48px; cursor: pointer;
-  box-shadow: 0 10px 24px rgba(106, 72, 192, .35);
+  box-shadow: 0 10px 24px var(--shadow);
 }
-button:focus-visible { outline: 3px solid #F7A8D0; outline-offset: 3px; }
+button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (max-width: 520px) {
+  .overlay { gap: 8px; padding: 14px; }
+  .overlay p { font-size: 13px; line-height: 1.4; }
+  .overlay p:last-child { display: none; }
+  button { padding: 11px 26px; min-height: 44px; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <canvas id="c" tabindex="0" width="720" height="540" aria-label="Star Catcher game area"></canvas>
+  <canvas id="c" tabindex="0" width="720" height="540" aria-label="Spark Catcher game area"></canvas>
   <div class="hud" aria-live="polite">
     <span class="pill" id="score">0</span>
     <span class="pill" id="lives">♥♥♥</span>
   </div>
   <div class="overlay" id="menu">
-    <h1>STAR CATCHER</h1>
-    <p id="msg">Guide the little cloud and catch the falling stars. Pink stars are worth 3. Dodge the rain drops!</p>
+    <h1>SPARK CATCHER</h1>
+    <p id="msg">Guide the ginger cat and catch the falling sparks. Copper sparks are worth 3. Dodge the rain drops!</p>
     <p id="best"></p>
     <button id="play">Play</button>
     <p style="font-size:13px">Move with your mouse, finger, or the arrow keys. Press P to pause.</p>
@@ -72,137 +84,164 @@ button:focus-visible { outline: 3px solid #F7A8D0; outline-offset: 3px; }
   const $ = id => document.getElementById(id);
   const menu = $('menu'), msg = $('msg'), bestEl = $('best'), playBtn = $('play');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const darkQ = matchMedia('(prefers-color-scheme: dark)');
 
+  // Kept the old key so earlier best scores carry over.
   let best = 0;
   try { best = +localStorage.getItem('starcatcher-best') || 0; } catch (e) {}
   const showBest = () => { bestEl.textContent = best ? 'Best: ' + best : ''; };
   showBest();
 
-  const cloud = { x: W / 2, y: H - 70, w: 110, tx: W / 2, happy: 0, sad: 0, blink: 0 };
-  let items = [], sparks = [], score = 0, lives = 3, t = 0, spawn = 0, running = false, paused = false, last = 0;
+  const cat = { x: W / 2, y: H - 64, w: 120, tx: W / 2, happy: 0, sad: 0, blink: 0, ear: 0 };
+  let items = [], bits = [], score = 0, lives = 3, t = 0, spawn = 0, running = false, paused = false, last = 0;
   const keys = {};
 
-  const bgStars = Array.from({ length: 40 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + .6, p: Math.random() * 6 }));
+  // Faint magnetic field lines behind everything.
+  const fieldLines = Array.from({ length: 6 }, (_, k) => k + 1);
 
   function reset() {
-    items = []; sparks = []; score = 0; lives = 3; t = 0; spawn = 0;
-    cloud.x = cloud.tx = W / 2; updateHud();
+    items = []; bits = []; score = 0; lives = 3; t = 0; spawn = 0;
+    cat.x = cat.tx = W / 2; updateHud();
   }
   function updateHud() {
     $('score').textContent = score;
     $('lives').textContent = '♥'.repeat(lives) + '♡'.repeat(3 - lives);
   }
 
-  function star(x, y, r, color, rot) {
-    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath();
-    for (let i = 0; i < 10; i++) {
-      const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * .48 : r;
-      ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
-    }
-    ctx.closePath(); ctx.fillStyle = color; ctx.fill(); ctx.restore();
+  const BOLT = new Path2D('M13 2L4 14h7l-1 8 9-12h-7z');
+  function bolt(x, y, size, color, rot) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(size / 24, size / 24); ctx.translate(-12, -12);
+    ctx.shadowColor = color; ctx.shadowBlur = 14;
+    ctx.fillStyle = color; ctx.fill(BOLT); ctx.restore();
   }
   function drop(x, y, r) {
     ctx.beginPath(); ctx.moveTo(x, y - r * 1.6);
     ctx.quadraticCurveTo(x + r, y - r * .2, x + r, y + r * .3);
     ctx.arc(x, y + r * .3, r, 0, Math.PI);
     ctx.quadraticCurveTo(x - r, y - r * .2, x, y - r * 1.6);
-    ctx.fillStyle = '#8EA6D8'; ctx.fill();
+    ctx.fillStyle = '#7FA7D9'; ctx.fill();
   }
-  function drawCloud() {
-    const { x, y } = cloud, s = cloud.w / 96;
+
+  // The ginger cat head, drawn from the same shapes as the profile mascot.
+  const P = s => new Path2D(s);
+  const EAR_L = P('M-26 -2Q-28 -26 -20 -30Q-14 -30 -4 -18Z'), EAR_LI = P('M-21 -8Q-22 -22 -18 -24Q-14 -24 -9 -17Z');
+  const EAR_R = P('M26 -2Q28 -26 20 -30Q14 -30 4 -18Z'), EAR_RI = P('M21 -8Q22 -22 18 -24Q14 -24 9 -17Z');
+  const HEAD = P('M-30 6C-30 -14 -16 -20 0 -20C16 -20 30 -14 30 6C30 22 17 30 0 30C-17 30 -30 22 -30 6Z');
+  const MUZZLE = P('M-13 14C-13 8 -7 7 0 9C7 7 13 8 13 14C13 21 7 24 0 24C-7 24 -13 21 -13 14Z');
+  const NOSE = P('M-2.2 12h4.4l-2.2 2.4z');
+  function drawCat() {
+    const { x, y } = cat, s = cat.w / 64;
     const bob = reduce ? 0 : Math.sin(t * 4) * 3;
-    ctx.save(); ctx.translate(x - 48 * s, y - 30 * s + bob); ctx.scale(s, s);
-    ctx.shadowColor = 'rgba(124,92,196,.25)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
-    ctx.fillStyle = '#fff';
-    ctx.beginPath(); ctx.ellipse(48, 38, 44, 19, 0, 0, Math.PI * 2);
-    ctx.moveTo(51, 27); ctx.arc(32, 27, 19, 0, Math.PI * 2);
-    ctx.moveTo(80, 22); ctx.arc(58, 22, 22, 0, Math.PI * 2);
-    ctx.fill('nonzero');
+    const ink = '#2B2230';
+    ctx.save(); ctx.translate(x, y + bob); ctx.scale(s, s);
+    if (!reduce && cat.happy > 0) ctx.rotate(Math.sin(cat.happy * 20) * .06);
+    ctx.shadowColor = 'rgba(142,79,30,.35)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4;
+    const g = ctx.createLinearGradient(0, -30, 0, 30); g.addColorStop(0, '#F7B267'); g.addColorStop(1, '#EE9548');
+    ctx.fillStyle = g;
+    const tw = cat.ear > 0 ? Math.sin(cat.ear * 30) * .18 : 0;
+    ctx.save(); ctx.translate(-14, -10); ctx.rotate(-tw); ctx.translate(14, 10); ctx.fill(EAR_L); ctx.restore();
+    ctx.fill(EAR_R); ctx.fill(HEAD);
     ctx.shadowColor = 'transparent';
-    ctx.fillStyle = '#2A1D4D';
-    const blink = cloud.blink > 0;
-    if (cloud.happy > 0) {
-      ctx.lineWidth = 2.4; ctx.strokeStyle = '#2A1D4D'; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.arc(39, 37, 3.5, Math.PI, 0); ctx.stroke();
-      ctx.beginPath(); ctx.arc(57, 37, 3.5, Math.PI, 0); ctx.stroke();
-    } else if (blink) {
-      ctx.fillRect(36, 35, 6, 2); ctx.fillRect(54, 35, 6, 2);
+    ctx.fillStyle = '#FFC7B8';
+    ctx.save(); ctx.translate(-14, -10); ctx.rotate(-tw); ctx.translate(14, 10); ctx.fill(EAR_LI); ctx.restore();
+    ctx.fill(EAR_RI);
+    ctx.strokeStyle = '#E07F33'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-5, -19); ctx.quadraticCurveTo(-4, -13, -3, -10); ctx.moveTo(5, -19); ctx.quadraticCurveTo(4, -13, 3, -10); ctx.stroke();
+    ctx.fillStyle = '#FFF3E4'; ctx.fill(MUZZLE);
+    // Eyes: happy arcs, a blink, or big sparkly eyes.
+    ctx.fillStyle = ink; ctx.strokeStyle = ink; ctx.lineWidth = 2.2;
+    if (cat.happy > 0) {
+      ctx.beginPath(); ctx.arc(-11, 5, 4, Math.PI, 0); ctx.stroke();
+      ctx.beginPath(); ctx.arc(11, 5, 4, Math.PI, 0); ctx.stroke();
+    } else if (cat.blink > 0) {
+      ctx.fillRect(-14.5, 3.5, 7, 2); ctx.fillRect(7.5, 3.5, 7, 2);
     } else {
-      ctx.beginPath(); ctx.arc(39, 36, 3, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(57, 36, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-11, 4, 3.6, 4.6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(11, 4, 3.6, 4.6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(-9.8, 2.4, 1.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(12.2, 2.4, 1.3, 0, Math.PI * 2); ctx.fill();
     }
-    ctx.lineWidth = 2.4; ctx.strokeStyle = '#2A1D4D'; ctx.lineCap = 'round'; ctx.beginPath();
-    if (cloud.sad > 0) { ctx.moveTo(44, 45); ctx.quadraticCurveTo(48, 41, 52, 45); }
-    else { ctx.moveTo(44, 42); ctx.quadraticCurveTo(48, cloud.happy > 0 ? 48 : 46, 52, 42); }
+    ctx.fillStyle = '#FF8FA3'; ctx.fill(NOSE);
+    ctx.lineWidth = 1.5; ctx.strokeStyle = ink; ctx.beginPath();
+    if (cat.sad > 0) { ctx.moveTo(-4, 19); ctx.quadraticCurveTo(0, 15, 4, 19); }
+    else { ctx.moveTo(-4, 16); ctx.quadraticCurveTo(-2, 18.6, 0, 16); ctx.quadraticCurveTo(2, 18.6, 4, 16); }
     ctx.stroke();
-    ctx.fillStyle = '#FFC2DF';
-    ctx.beginPath(); ctx.ellipse(31, 42, 5, 3, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(65, 42, 5, 3, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = .45; ctx.fillStyle = '#FF8FA3';
+    ctx.beginPath(); ctx.ellipse(-19, 12, 4.5, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(19, 12, 4.5, 2.8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
     ctx.restore();
   }
 
   function drawBg() {
+    const dark = darkQ.matches;
     const g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, '#E6DBFF'); g.addColorStop(.55, '#D6ECFF'); g.addColorStop(1, '#FFE0F0');
+    if (dark) { g.addColorStop(0, '#0F1C2E'); g.addColorStop(1, '#16263D'); }
+    else { g.addColorStop(0, '#FFFCF7'); g.addColorStop(.6, '#F6EEE2'); g.addColorStop(1, '#EEE2D2'); }
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    for (const s of bgStars) {
-      ctx.globalAlpha = .35 + .35 * Math.sin(t * 2 + s.p);
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = dark ? 'rgba(208,138,76,.16)' : 'rgba(184,115,58,.16)'; ctx.lineWidth = 1.5;
+    const pulse = reduce ? 0 : Math.sin(t * .8) * 4;
+    for (const k of fieldLines) {
+      const rx = 52 * k + pulse, ry = 34 * k + pulse * .6;
+      ctx.beginPath(); ctx.ellipse(W / 2 - rx, H * .42, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(W / 2 + rx, H * .42, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
     }
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = 'rgba(255,255,255,.55)';
+    ctx.fillStyle = dark ? 'rgba(255,255,255,.06)' : 'rgba(255,255,255,.6)';
     ctx.fillRect(0, H - 18, W, 18);
   }
 
   function spawnItem() {
-    const lvl = Math.min(t / 60, 1);
+    const lvl = Math.min(t / 90, 1);
     const r = Math.random();
-    const kind = r < .14 + lvl * .14 ? 'rain' : r < .26 + lvl * .14 ? 'pink' : 'gold';
+    const kind = r < .12 + lvl * .1 ? 'rain' : r < .24 + lvl * .1 ? 'copper' : 'gold';
     items.push({
-      kind, x: 30 + Math.random() * (W - 60), y: -20,
-      vy: 120 + Math.random() * 60 + lvl * 170,
-      rot: Math.random() * 6, vr: (Math.random() - .5) * 3,
-      r: kind === 'pink' ? 14 : kind === 'rain' ? 9 : 16
+      kind, x: 50 + Math.random() * (W - 100), y: -20,
+      vy: 95 + Math.random() * 45 + lvl * 110,
+      rot: (Math.random() - .5) * .6, vr: (Math.random() - .5) * 1.2,
+      r: kind === 'copper' ? 24 : kind === 'rain' ? 11 : 22
     });
   }
 
   function burst(x, y, color) {
     for (let i = 0; i < 14; i++) {
       const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 140;
-      sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, life: .6, color });
+      bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, life: .6, color });
     }
   }
 
   function step(dt) {
     t += dt;
-    const speed = 520;
-    if (keys.ArrowLeft || keys.a) cloud.tx = cloud.x - speed * dt;
-    if (keys.ArrowRight || keys.d) cloud.tx = cloud.x + speed * dt;
-    cloud.tx = Math.max(cloud.w / 2, Math.min(W - cloud.w / 2, cloud.tx));
-    cloud.x += (cloud.tx - cloud.x) * Math.min(1, dt * 14);
-    cloud.happy -= dt; cloud.sad -= dt; cloud.blink -= dt;
-    if (Math.random() < dt * .35) cloud.blink = .12;
+    const speed = 560;
+    if (keys.ArrowLeft || keys.a) cat.tx = cat.x - speed * dt;
+    if (keys.ArrowRight || keys.d) cat.tx = cat.x + speed * dt;
+    cat.tx = Math.max(cat.w / 2, Math.min(W - cat.w / 2, cat.tx));
+    cat.x += (cat.tx - cat.x) * Math.min(1, dt * 18);
+    cat.happy -= dt; cat.sad -= dt; cat.blink -= dt; cat.ear -= dt;
+    if (Math.random() < dt * .35) cat.blink = .12;
+    if (Math.random() < dt * .2) cat.ear = .3;
 
     spawn -= dt;
-    if (spawn <= 0) { spawnItem(); spawn = Math.max(.32, .9 - t / 90); }
+    if (spawn <= 0) { spawnItem(); spawn = Math.max(.5, 1 - t / 120); }
 
+    const top = cat.y - 46, bottom = cat.y + 24;
     for (const it of items) {
+      const prevY = it.y;
       it.y += it.vy * dt; it.rot += it.vr * dt;
-      const dx = Math.abs(it.x - cloud.x), dy = it.y - (cloud.y - 16);
-      if (!it.done && dx < cloud.w / 2 && dy > -14 && dy < 26) {
+      // Generous catch zone, checked across the whole frame so fast sparks never slip through.
+      const reach = cat.w / 2 + it.r * .6;
+      if (!it.done && Math.abs(it.x - cat.x) < reach && it.y + it.r > top && prevY - it.r < bottom) {
         it.done = true;
-        if (it.kind === 'rain') { lives--; cloud.sad = .6; burst(it.x, it.y, '#8EA6D8'); }
-        else { score += it.kind === 'pink' ? 3 : 1; cloud.happy = .4; burst(it.x, it.y, it.kind === 'pink' ? '#F7A8D0' : '#F5C451'); }
+        if (it.kind === 'rain') { lives--; cat.sad = .6; burst(it.x, it.y, '#7FA7D9'); }
+        else { score += it.kind === 'copper' ? 3 : 1; cat.happy = .4; burst(it.x, it.y, it.kind === 'copper' ? '#D08A4C' : '#F5C451'); }
         updateHud();
       }
-      if (!it.done && it.y > H + 20) {
-        it.done = true;
-        if (it.kind === 'gold') { lives--; cloud.sad = .6; updateHud(); }
-      }
+      // Missing a spark is fine. Only rain drops cost a heart.
+      if (!it.done && it.y > H + 20) it.done = true;
     }
     items = items.filter(i => !i.done);
-    for (const s of sparks) { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 300 * dt; s.life -= dt; }
-    sparks = sparks.filter(s => s.life > 0);
+    for (const s of bits) { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 300 * dt; s.life -= dt; }
+    bits = bits.filter(s => s.life > 0);
     if (lives <= 0) end();
   }
 
@@ -210,20 +249,20 @@ button:focus-visible { outline: 3px solid #F7A8D0; outline-offset: 3px; }
     drawBg();
     for (const it of items) {
       if (it.kind === 'rain') drop(it.x, it.y, it.r);
-      else star(it.x, it.y, it.r, it.kind === 'pink' ? '#F7A8D0' : '#F5C451', it.rot);
+      else bolt(it.x, it.y, it.r * 2, it.kind === 'copper' ? '#D08A4C' : '#F5C451', it.rot);
     }
-    for (const s of sparks) {
+    for (const s of bits) {
       ctx.globalAlpha = Math.max(0, s.life / .6);
-      star(s.x, s.y, 4, s.color, 0);
+      ctx.fillStyle = s.color; ctx.beginPath(); ctx.arc(s.x, s.y, 3, 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
-    drawCloud();
+    drawCat();
   }
 
   function loop(now) {
     const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
     if (running && !paused) step(dt);
-    else t += dt * .3;
+    else { t += dt * .3; cat.blink -= dt; if (Math.random() < dt * .35) cat.blink = .12; }
     draw();
     requestAnimationFrame(loop);
   }
@@ -234,7 +273,7 @@ button:focus-visible { outline: 3px solid #F7A8D0; outline-offset: 3px; }
   function end() {
     running = false;
     if (score > best) { best = score; try { localStorage.setItem('starcatcher-best', best); } catch (e) {} }
-    msg.textContent = 'You caught ' + score + ' point' + (score === 1 ? '' : 's') + ' of stardust!';
+    msg.textContent = 'You caught ' + score + ' spark' + (score === 1 ? '' : 's') + ' of energy!';
     showBest(); playBtn.textContent = 'Play again'; menu.hidden = false; playBtn.focus();
   }
 
@@ -254,7 +293,7 @@ button:focus-visible { outline: 3px solid #F7A8D0; outline-offset: 3px; }
   addEventListener('keyup', e => { keys[e.key] = false; });
   const move = e => {
     const r = cv.getBoundingClientRect();
-    cloud.tx = (e.clientX - r.left) / r.width * W;
+    cat.tx = (e.clientX - r.left) / r.width * W;
   };
   cv.addEventListener('pointermove', move);
   cv.addEventListener('pointerdown', move);
@@ -263,3 +302,4 @@ button:focus-visible { outline: 3px solid #F7A8D0; outline-offset: 3px; }
 }
 </script>
 </body>
+</html>
