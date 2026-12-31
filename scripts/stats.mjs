@@ -41,8 +41,8 @@ function gridCard(u, dark) {
   let streak = 0, run = 0;
   for (const c of all) { run = c > 0 ? run + 1 : 0; streak = Math.max(streak, run); }
   const days = active.length;
-  const W = 900, x0 = 80, pitch = 15, size = 12, y0 = 92;
-  const H = y0 + 7 * pitch + 44;
+  const W = 900, x0 = 80, pitch = 15, size = 12, y0 = 66;
+  const H = y0 + 7 * pitch + 42;
   const P = dark
     ? { bg: ['#0F1C2E', '#132339'], edge: '#FFFFFF', edgeOp: '.10', ink: '#F3F6FB', sub: '#C9B79C', lvl: ['#1A2A40', '#5E3B1C', '#9A6130', '#D08A4C', '#F2C98A'] }
     : { bg: ['#FFFCF7', '#F8F1E6'], edge: '#EBDCC6', edgeOp: '1', ink: '#1B2A41', sub: '#5B6B82', lvl: ['#F2EADF', '#EBCB9A', '#DDA25C', '#C07A36', '#8E4F1E'] };
@@ -52,7 +52,7 @@ function gridCard(u, dark) {
     const first = w.contributionDays[0];
     if (first && first.date) {
       const m = Number(first.date.slice(5, 7)) - 1;
-      if (m !== lastMonth && wi < weeks.length - 2) { if (lastMonth !== -1 || first.date.slice(8) <= '07') months += `<text x="${x}" y="${y0 - 10}" font-size="15" fill="${P.sub}">${MONTHS[m]}</text>`; lastMonth = m; }
+      if (m !== lastMonth && wi < weeks.length - 2) { if (lastMonth !== -1 || first.date.slice(8) <= '07') months += `<text x="${x}" y="${y0 - 9}" font-size="12" fill="${P.sub}">${MONTHS[m]}</text>`; lastMonth = m; }
     }
     // The first week can start mid-week, so place each day by its weekday.
     const startRow = first && first.date ? new Date(first.date + 'T00:00:00Z').getUTCDay() : 0;
@@ -63,11 +63,11 @@ function gridCard(u, dark) {
       cells += `<rect class="${l ? 'c on' : 'c'}" style="animation-delay:${delay}s" x="${x}" y="${y0 + row * pitch}" width="${size}" height="${size}" rx="3" fill="${P.lvl[l]}"><title>${esc(d.date || '')}: ${d.contributionCount} contribution${d.contributionCount === 1 ? '' : 's'}</title></rect>`;
     });
   });
-  const dayLabels = [[1, 'Mon'], [3, 'Wed'], [5, 'Fri']].map(([r, t]) => `<text x="${x0 - 10}" y="${y0 + r * pitch + 10}" text-anchor="end" font-size="14" fill="${P.sub}">${t}</text>`).join('');
+  const dayLabels = [[1, 'Mon'], [3, 'Wed'], [5, 'Fri']].map(([r, t]) => `<text x="${x0 - 10}" y="${y0 + r * pitch + 10}" text-anchor="end" font-size="12" fill="${P.sub}">${t}</text>`).join('');
   const lx = W - 92 - 5 * pitch;
-  const legend = `<text x="${lx - 10}" y="${H - 23}" text-anchor="end" font-size="14" fill="${P.sub}">Less</text>`
+  const legend = `<text x="${lx - 10}" y="${H - 23}" text-anchor="end" font-size="12" fill="${P.sub}">Less</text>`
     + P.lvl.map((c, i) => `<rect x="${lx + i * pitch}" y="${H - 34}" width="${size}" height="${size}" rx="3" fill="${c}"/>`).join('')
-    + `<text x="${lx + 5 * pitch + 6}" y="${H - 23}" font-size="14" fill="${P.sub}">More</text>`;
+    + `<text x="${lx + 5 * pitch + 6}" y="${H - 23}" font-size="12" fill="${P.sub}">More</text>`;
   const label = `Contribution graph: ${cal.totalContributions} contributions this year, ${days} active days, longest streak ${streak} day${streak === 1 ? '' : 's'}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
 <title>${esc(label)}</title>
@@ -78,9 +78,9 @@ text{font-family:${FONT}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.bg[0]}"/><stop offset="1" stop-color="${P.bg[1]}"/></linearGradient></defs>
-<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="28" fill="url(#bg)" stroke="${P.edge}" stroke-opacity="${P.edgeOp}" stroke-width="2"/>
-<text x="44" y="48" font-size="22" font-weight="700" fill="${P.ink}">Contributions</text>
-<text x="202" y="48" font-size="16" fill="${P.sub}">${cal.totalContributions} this year · ${days} active days · longest streak ${streak} day${streak === 1 ? '' : 's'}</text>
+<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="23" fill="url(#bg)" stroke="${P.edge}" stroke-opacity="${P.edgeOp}" stroke-width="2"/>
+<text x="32" y="36" font-size="15" font-weight="700" fill="${P.ink}">Contributions</text>
+<text x="140" y="36" font-size="13" fill="${P.sub}">${cal.totalContributions} this year · ${days} active days · longest streak ${streak} day${streak === 1 ? '' : 's'}</text>
 ${months}${dayLabels}${cells}${legend}
 </svg>`;
 }
