@@ -59,8 +59,9 @@ function gridCard(u, dark) {
     w.contributionDays.forEach((d, i) => {
       const row = d.date ? new Date(d.date + 'T00:00:00Z').getUTCDay() : startRow + i;
       const l = lv(d.contributionCount);
-      const delay = (wi * 0.018).toFixed(2);
-      cells += `<rect class="${l ? 'c on' : 'c'}" style="animation-delay:${delay}s" x="${x}" y="${y0 + row * pitch}" width="${size}" height="${size}" rx="3" fill="${P.lvl[l]}"><title>${esc(d.date || '')}: ${d.contributionCount} contribution${d.contributionCount === 1 ? '' : 's'}</title></rect>`;
+      // A soft shimmer that sweeps left to right every 7 seconds (opacity only, so Safari keeps it sharp).
+      const begin = (wi * 0.05 + row * 0.02).toFixed(2);
+      cells += `<rect x="${x}" y="${y0 + row * pitch}" width="${size}" height="${size}" rx="3" fill="${P.lvl[l]}"><animate attributeName="opacity" values="1;1;${l ? '.55' : '.4'};1;1" keyTimes="0;.42;.5;.58;1" dur="7s" begin="${begin}s" repeatCount="indefinite"/><title>${esc(d.date || '')}: ${d.contributionCount} contribution${d.contributionCount === 1 ? '' : 's'}</title></rect>`;
     });
   });
   const dayLabels = [[1, 'Mon'], [3, 'Wed'], [5, 'Fri']].map(([r, t]) => `<text x="${x0 - 10}" y="${y0 + r * pitch + 10}" text-anchor="end" font-size="12" fill="${P.sub}">${t}</text>`).join('');
@@ -73,8 +74,6 @@ function gridCard(u, dark) {
 <title>${esc(label)}</title>
 <style>
 text{font-family:${FONT}}
-.on{animation:pop .6s cubic-bezier(.2,.8,.2,1.4) both;transform-box:fill-box;transform-origin:center}
-@keyframes pop{from{transform:scale(0)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.bg[0]}"/><stop offset="1" stop-color="${P.bg[1]}"/></linearGradient></defs>
