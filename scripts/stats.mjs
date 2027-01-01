@@ -28,6 +28,19 @@ async function load() {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // Contribution grid: the classic GitHub squares in moonlit and gold, easy to read on a phone.
+// Petals that keep falling from the header into the cards below: same shape, colours, drift and pace as the header's.
+const PETAL = 'M0 -8.5C4.5 -7 6 1.5 2.2 7.5C1.2 6.2 -.6 6.4 -1.2 8C-5.8 3 -4.8 -6.5 0 -8.5Z';
+let PET = ['#FFF0F5', '#F7A8C6', '#E27AA6'];
+function fallingPetals(W, H) {
+  const list = [[470, .7, 19, 2, .5], [585, .9, 17, 9, .55], [660, .6, 21, 14, .45], [745, 1.0, 16, 5, .55], [815, .75, 20, 11, .5], [880, .85, 18, 0, .5], [300, .6, 22, 16, .4]];
+  return list.map(([x, s, d, b, op], i) => {
+    const dx = (i % 2 ? -1 : 1) * (40 + i * 7);
+    return `<g opacity="0"><animateMotion path="M${x} -14 C${x + dx * .6} ${H * .3} ${x - dx * .4} ${H * .65} ${x + dx} ${H + 14}" dur="${d}s" begin="-${b}s" repeatCount="indefinite"/>`
+      + `<animate attributeName="opacity" values="0;${op};${op};0" keyTimes="0;.05;.9;1" dur="${d}s" begin="-${b}s" repeatCount="indefinite"/>`
+      + `<g><animateTransform attributeName="transform" type="rotate" values="0;${i % 2 ? -230 : 240}" dur="${d}s" begin="-${b}s" repeatCount="indefinite"/><path d="${PETAL}" transform="scale(${s})" fill="url(#pet)"/></g></g>`;
+  }).join('');
+}
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function gridCard(u, dark) {
   const cal = u.contributionsCollection.contributionCalendar;
@@ -44,6 +57,7 @@ function gridCard(u, dark) {
   const P = dark
     ? { bg: ['#0C1433', '#16204A'], edge: '#FFFFFF', edgeOp: '.10', ink: '#F4F3FF', sub: '#B8BEDF', lvl: ['#1C2552', '#4B3F7E', '#8A5C9E', '#D98BB5', '#FFD6E7'] }
     : { bg: ['#FBFAFF', '#F1F0FA'], edge: '#DEDCF0', edgeOp: '1', ink: '#252B5C', sub: '#6A6F99', lvl: ['#ECEBF6', '#F6CADB', '#EE9DBE', '#C770A0', '#7E5BA8'] };
+  PET = dark ? ['#FFE3EE', '#F49AC0', '#D9709F'] : ['#FFF0F5', '#F7A8C6', '#E27AA6'];
   let cells = '', months = '', lastMonth = -1;
   weeks.forEach((w, wi) => {
     const x = x0 + wi * pitch;
@@ -74,11 +88,12 @@ function gridCard(u, dark) {
 text{font-family:${FONT}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.bg[0]}"/><stop offset="1" stop-color="${P.bg[1]}"/></linearGradient></defs>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.bg[0]}"/><stop offset="1" stop-color="${P.bg[1]}"/></linearGradient><radialGradient id="pet" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="${PET[0]}"/><stop offset=".6" stop-color="${PET[1]}"/><stop offset="1" stop-color="${PET[2]}"/></radialGradient><clipPath id="cl"><rect width="${W}" height="${H}" rx="23"/></clipPath></defs>
 <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="23" fill="url(#bg)" stroke="${P.edge}" stroke-opacity="${P.edgeOp}" stroke-width="2"/>
 <text x="32" y="36" font-size="15" font-weight="700" fill="${P.ink}">Contributions</text>
 <text x="140" y="36" font-size="13" fill="${P.sub}">${cal.totalContributions} this year · ${days} active days</text>
 ${months}${dayLabels}${cells}${legend}
+<g clip-path="url(#cl)">${fallingPetals(W, H)}</g>
 </svg>`;
 }
 
@@ -161,6 +176,6 @@ function combine(light, dark) {
 // New file names make GitHub's image cache fetch them fresh; bump the suffix whenever a card's design changes.
 const grid = combine(gridCard(user, false), gridCard(user, true));
 const streak = combine(streakCard(user, false), streakCard(user, true));
-for (const [name, svg] of [['contributions', grid], ['contributions-v2', grid], ['streak', streak], ['streak-v2', streak]]) writeFileSync(`${out}/${name}.svg`, svg);
+for (const [name, svg] of [['contributions', grid], ['contributions-v2', grid], ['contributions-v3', grid], ['streak', streak], ['streak-v2', streak]]) writeFileSync(`${out}/${name}.svg`, svg);
 
 console.log('Wrote the moonlit contribution grid and streak card, light and dark');
