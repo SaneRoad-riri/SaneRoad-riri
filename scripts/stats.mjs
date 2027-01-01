@@ -1,4 +1,4 @@
-// Draws the copper contribution grid for the profile README.
+// Draws the moonlit contribution grid for the profile README.
 // Runs in GitHub Actions (see .github/workflows/profile.yml) with Node's built-in fetch.
 import { mkdirSync, writeFileSync } from 'node:fs';
 
@@ -27,7 +27,7 @@ async function load() {
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// Contribution grid: the classic GitHub squares in copper and gold, easy to read on a phone.
+// Contribution grid: the classic GitHub squares in moonlit and gold, easy to read on a phone.
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function gridCard(u, dark) {
   const cal = u.contributionsCollection.contributionCalendar;
@@ -44,8 +44,8 @@ function gridCard(u, dark) {
   const W = 900, x0 = 80, pitch = 15, size = 12, y0 = 66;
   const H = y0 + 7 * pitch + 42;
   const P = dark
-    ? { bg: ['#0F1C2E', '#132339'], edge: '#FFFFFF', edgeOp: '.10', ink: '#F3F6FB', sub: '#C9B79C', lvl: ['#1A2A40', '#5E3B1C', '#9A6130', '#D08A4C', '#F2C98A'] }
-    : { bg: ['#FFFCF7', '#F8F1E6'], edge: '#EBDCC6', edgeOp: '1', ink: '#1B2A41', sub: '#5B6B82', lvl: ['#F2EADF', '#EBCB9A', '#DDA25C', '#C07A36', '#8E4F1E'] };
+    ? { bg: ['#0C1433', '#16204A'], edge: '#FFFFFF', edgeOp: '.10', ink: '#F4F3FF', sub: '#B8BEDF', lvl: ['#1C2552', '#4B3F7E', '#8A5C9E', '#D98BB5', '#FFD6E7'] }
+    : { bg: ['#FBFAFF', '#F1F0FA'], edge: '#DEDCF0', edgeOp: '1', ink: '#252B5C', sub: '#6A6F99', lvl: ['#ECEBF6', '#F6CADB', '#EE9DBE', '#C770A0', '#7E5BA8'] };
   let cells = '', months = '', lastMonth = -1;
   weeks.forEach((w, wi) => {
     const x = x0 + wi * pitch;
@@ -99,4 +99,4 @@ function combine(light, dark) {
 }
 writeFileSync(`${out}/contributions.svg`, combine(gridCard(user, false), gridCard(user, true)));
 
-console.log('Wrote the copper contribution grid, light and dark');
+console.log('Wrote the moonlit contribution grid, light and dark');
