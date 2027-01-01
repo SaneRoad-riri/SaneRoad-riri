@@ -1,4 +1,4 @@
-// Draws the copper contribution grid for the profile README.
+// Draws the moonlit contribution grid for the profile README.
 // Runs in GitHub Actions (see .github/workflows/profile.yml) with Node's built-in fetch.
 import { mkdirSync, writeFileSync } from 'node:fs';
 
@@ -27,7 +27,7 @@ async function load() {
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// Contribution grid: the classic GitHub squares in copper and gold, easy to read on a phone.
+// Contribution grid: the classic GitHub squares in moonlit and gold, easy to read on a phone.
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function gridCard(u, dark) {
   const cal = u.contributionsCollection.contributionCalendar;
@@ -38,14 +38,12 @@ function gridCard(u, dark) {
   const q = f => active[Math.floor((active.length - 1) * f)] ?? 0;
   const [q1, q2, q3] = [q(.25), q(.5), q(.75)];
   const lv = c => (c === 0 ? 0 : c <= q1 ? 1 : c <= q2 ? 2 : c <= q3 ? 3 : 4);
-  let streak = 0, run = 0;
-  for (const c of all) { run = c > 0 ? run + 1 : 0; streak = Math.max(streak, run); }
   const days = active.length;
   const W = 900, x0 = 80, pitch = 15, size = 12, y0 = 66;
   const H = y0 + 7 * pitch + 42;
   const P = dark
-    ? { bg: ['#0F1C2E', '#132339'], edge: '#FFFFFF', edgeOp: '.10', ink: '#F3F6FB', sub: '#C9B79C', lvl: ['#1A2A40', '#5E3B1C', '#9A6130', '#D08A4C', '#F2C98A'] }
-    : { bg: ['#FFFCF7', '#F8F1E6'], edge: '#EBDCC6', edgeOp: '1', ink: '#1B2A41', sub: '#5B6B82', lvl: ['#F2EADF', '#EBCB9A', '#DDA25C', '#C07A36', '#8E4F1E'] };
+    ? { bg: ['#0C1433', '#16204A'], edge: '#FFFFFF', edgeOp: '.10', ink: '#F4F3FF', sub: '#B8BEDF', lvl: ['#1C2552', '#4B3F7E', '#8A5C9E', '#D98BB5', '#FFD6E7'] }
+    : { bg: ['#FBFAFF', '#F1F0FA'], edge: '#DEDCF0', edgeOp: '1', ink: '#252B5C', sub: '#6A6F99', lvl: ['#ECEBF6', '#F6CADB', '#EE9DBE', '#C770A0', '#7E5BA8'] };
   let cells = '', months = '', lastMonth = -1;
   weeks.forEach((w, wi) => {
     const x = x0 + wi * pitch;
@@ -69,7 +67,7 @@ function gridCard(u, dark) {
   const legend = `<text x="${lx - 10}" y="${H - 23}" text-anchor="end" font-size="12" fill="${P.sub}">Less</text>`
     + P.lvl.map((c, i) => `<rect x="${lx + i * pitch}" y="${H - 34}" width="${size}" height="${size}" rx="3" fill="${c}"/>`).join('')
     + `<text x="${lx + 5 * pitch + 6}" y="${H - 23}" font-size="12" fill="${P.sub}">More</text>`;
-  const label = `Contribution graph: ${cal.totalContributions} contributions this year, ${days} active days, longest streak ${streak} day${streak === 1 ? '' : 's'}`;
+  const label = `Contribution graph: ${cal.totalContributions} contributions this year, ${days} active days`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
 <title>${esc(label)}</title>
 <style>
@@ -79,8 +77,71 @@ text{font-family:${FONT}}
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.bg[0]}"/><stop offset="1" stop-color="${P.bg[1]}"/></linearGradient></defs>
 <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="23" fill="url(#bg)" stroke="${P.edge}" stroke-opacity="${P.edgeOp}" stroke-width="2"/>
 <text x="32" y="36" font-size="15" font-weight="700" fill="${P.ink}">Contributions</text>
-<text x="140" y="36" font-size="13" fill="${P.sub}">${cal.totalContributions} this year · ${days} active days · longest streak ${streak} day${streak === 1 ? '' : 's'}</text>
+<text x="140" y="36" font-size="13" fill="${P.sub}">${cal.totalContributions} this year · ${days} active days</text>
 ${months}${dayLabels}${cells}${legend}
+</svg>`;
+}
+
+// Streak card: a moon that waxes from new to full as the current streak grows (full at 14 days).
+const FULL_AT = 14;
+const fmt = d => { const [y, m, dd] = d.split('-').map(Number); return `${MONTHS[m - 1]} ${dd}`; };
+function streakStats(u) {
+  const days = u.contributionsCollection.contributionCalendar.weeks.flatMap(w => w.contributionDays).filter(d => d.date);
+  // Current streak: today counts if it has contributions; an empty today doesn't break it yet.
+  let i = days.length - 1;
+  if (i >= 0 && days[i].contributionCount === 0) i--;
+  let cur = 0; const curEnd = i;
+  while (i >= 0 && days[i].contributionCount > 0) { cur++; i--; }
+  const curStart = cur ? days[curEnd - cur + 1].date : null;
+  let best = 0, bestEnd = -1, run = 0;
+  days.forEach((d, k) => { run = d.contributionCount > 0 ? run + 1 : 0; if (run > best) { best = run; bestEnd = k; } });
+  const top = days.reduce((a, d) => (d.contributionCount > a.contributionCount ? d : a), { contributionCount: 0, date: null });
+  return { cur, curStart, best, bestStart: best ? days[bestEnd - best + 1].date : null, bestEndDate: best ? days[bestEnd].date : null, top };
+}
+function litPath(cx, cy, r, f) {
+  const rx = (r * Math.abs(1 - 2 * f)).toFixed(2);
+  return `M${cx} ${cy - r}A${r} ${r} 0 0 1 ${cx} ${cy + r}A${rx} ${r} 0 0 ${f < .5 ? 0 : 1} ${cx} ${cy - r}Z`;
+}
+function streakCard(u, dark) {
+  const S = streakStats(u);
+  const f = Math.min(S.cur, FULL_AT) / FULL_AT;
+  const phase = S.cur === 0 ? 'New moon' : f >= 1 ? 'Full moon' : f < .45 ? 'Waxing crescent' : f < .58 ? 'First quarter' : 'Waxing gibbous';
+  const P = dark
+    ? { bg: ['#0C1433', '#16204A'], edge: '#FFFFFF', edgeOp: '.10', ink: '#F4F3FF', sub: '#B8BEDF', acc: '#F6A9C8', dim: '#1F2A5C', rim: '#8C95D6', moon: ['#FFFFFF', '#E9ECFA', '#B9C0DE'], glow: '#C9D2FF', pet: ['#FFE3EE', '#F49AC0', '#D9709F'], line: '#FFFFFF', lineOp: '.08' }
+    : { bg: ['#FBFAFF', '#F1F0FA'], edge: '#DEDCF0', edgeOp: '1', ink: '#252B5C', sub: '#6A6F99', acc: '#C2588F', dim: '#4B4F8F', rim: '#8C86C4', moon: ['#FFFFFF', '#FBF6FF', '#D8D2EE'], glow: '#B9A8E6', pet: ['#FFF0F5', '#F7A8C6', '#E27AA6'], line: '#DEDCF0', lineOp: '1' };
+  const W = 900, H = 118, cx = 74, cy = 59, r = 30;
+  const steps = 14;
+  const vals = Array.from({ length: steps + 1 }, (_, k) => litPath(cx, cy, r, f * k / steps)).join(';');
+  const curLine = S.cur === 0 ? 'Your next contribution starts a new one' : `${phase} · since ${fmt(S.curStart)}`;
+  const petal = 'M0 -8.5C4.5 -7 6 1.5 2.2 7.5C1.2 6.2 -.6 6.4 -1.2 8C-5.8 3 -4.8 -6.5 0 -8.5Z';
+  const petals = [[240, 13, 0, .8], [560, 17, 6, .6], [820, 15, 11, .7]].map(([x, d, b, s]) =>
+    `<g opacity=".75"><animateMotion path="M${x} -12 C${x + 40} 40 ${x - 30} 80 ${x + 50} ${H + 12}" dur="${d}s" begin="-${b}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="0;240" dur="${d}s" begin="-${b}s" repeatCount="indefinite"/><path d="${petal}" transform="scale(${s})" fill="url(#pet)"/></g></g>`).join('');
+  const stars = [[28, 22, 3.1, 0], [122, 26, 4.2, 1.3], [118, 94, 3.6, 2.2], [30, 92, 4.8, .7]].map(([x, y, d, b]) =>
+    `<circle cx="${x}" cy="${y}" r="1" fill="${P.glow}"><animate attributeName="opacity" values=".9;.15;.9" dur="${d}s" begin="-${b}s" repeatCount="indefinite"/></circle>`).join('');
+  const block = (x, label, big, small, accent) => `<text x="${x}" y="38" font-size="12" font-weight="600" letter-spacing=".4" fill="${P.sub}">${label}</text>`
+    + `<text x="${x}" y="70" font-size="28" font-weight="800" letter-spacing="-.6" fill="${accent ? P.acc : P.ink}">${big}</text>`
+    + `<text x="${x}" y="92" font-size="12.5" fill="${P.sub}">${small}</text>`;
+  const days = n => `${n} day${n === 1 ? '' : 's'}`;
+  const label = `Current streak ${days(S.cur)} (${phase}). Longest streak ${days(S.best)}. Best day ${S.top.contributionCount} contributions.`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+<title>${esc(label)}</title>
+<style>text{font-family:${FONT}}</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.bg[0]}"/><stop offset="1" stop-color="${P.bg[1]}"/></linearGradient>
+<radialGradient id="mn" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="${P.moon[0]}"/><stop offset=".55" stop-color="${P.moon[1]}"/><stop offset="1" stop-color="${P.moon[2]}"/></radialGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="${P.glow}" stop-opacity=".55"/><stop offset=".4" stop-color="#F3C6E0" stop-opacity=".16"/><stop offset="1" stop-color="#F3C6E0" stop-opacity="0"/></radialGradient>
+<radialGradient id="pet" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="${P.pet[0]}"/><stop offset=".6" stop-color="${P.pet[1]}"/><stop offset="1" stop-color="${P.pet[2]}"/></radialGradient>
+<clipPath id="cl"><rect width="${W}" height="${H}" rx="23"/></clipPath></defs>
+<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="23" fill="url(#bg)" stroke="${P.edge}" stroke-opacity="${P.edgeOp}" stroke-width="2"/>
+<g clip-path="url(#cl)">${petals}</g>
+<circle cx="${cx}" cy="${cy}" r="${r * (2 + f * 1.6)}" fill="url(#gl)" opacity="${(.35 + f * .65).toFixed(2)}"><animate attributeName="opacity" values="${(.35 + f * .65).toFixed(2)};${(.2 + f * .45).toFixed(2)};${(.35 + f * .65).toFixed(2)}" dur="6s" repeatCount="indefinite"/></circle>
+${stars}
+<circle cx="${cx}" cy="${cy}" r="${r}" fill="${P.dim}" stroke="${P.rim}" stroke-opacity=".6" stroke-width="1.2"/>
+<path d="${litPath(cx, cy, r, f)}" fill="url(#mn)">${f > 0 ? `<animate attributeName="d" values="${vals}" dur="2.4s" calcMode="spline" keySplines="${Array(steps).fill('.4 0 .6 1').join(';')}" fill="freeze"/>` : ''}</path>
+${block(134, 'CURRENT STREAK', days(S.cur), curLine, true)}
+<rect x="452" y="28" width="1" height="64" fill="${P.line}" fill-opacity="${P.lineOp}"/>
+${block(480, 'LONGEST STREAK', days(S.best), S.best ? (S.best === 1 ? fmt(S.bestStart) : `${fmt(S.bestStart)} – ${fmt(S.bestEndDate)}`) : 'Still to come', false)}
+<rect x="676" y="28" width="1" height="64" fill="${P.line}" fill-opacity="${P.lineOp}"/>
+${block(704, 'BEST DAY', `${S.top.contributionCount}`, S.top.date ? `contributions on ${fmt(S.top.date)}` : 'Still to come', false)}
 </svg>`;
 }
 
@@ -98,5 +159,6 @@ function combine(light, dark) {
     + `<svg class="dk" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${d}</svg></svg>`;
 }
 writeFileSync(`${out}/contributions.svg`, combine(gridCard(user, false), gridCard(user, true)));
+writeFileSync(`${out}/streak.svg`, combine(streakCard(user, false), streakCard(user, true)));
 
-console.log('Wrote the copper contribution grid, light and dark');
+console.log('Wrote the moonlit contribution grid and streak card, light and dark');
