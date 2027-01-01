@@ -158,7 +158,9 @@ function combine(light, dark) {
     + `<svg class="lt" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${inner(light)}</svg>`
     + `<svg class="dk" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${d}</svg></svg>`;
 }
-writeFileSync(`${out}/contributions.svg`, combine(gridCard(user, false), gridCard(user, true)));
-writeFileSync(`${out}/streak.svg`, combine(streakCard(user, false), streakCard(user, true)));
+// New file names make GitHub's image cache fetch them fresh; bump the suffix whenever a card's design changes.
+const grid = combine(gridCard(user, false), gridCard(user, true));
+const streak = combine(streakCard(user, false), streakCard(user, true));
+for (const [name, svg] of [['contributions', grid], ['contributions-v2', grid], ['streak', streak], ['streak-v2', streak]]) writeFileSync(`${out}/${name}.svg`, svg);
 
 console.log('Wrote the moonlit contribution grid and streak card, light and dark');
