@@ -108,7 +108,7 @@ function streakCard(u, dark) {
   const phase = S.cur === 0 ? 'New moon' : f >= 1 ? 'Full moon' : f < .45 ? 'Waxing crescent' : f < .58 ? 'First quarter' : 'Waxing gibbous';
   const P = dark
     ? { bg: ['#0C1433', '#16204A'], edge: '#FFFFFF', edgeOp: '.10', ink: '#F4F3FF', sub: '#B8BEDF', acc: '#F6A9C8', dim: '#1F2A5C', rim: '#8C95D6', moon: ['#FFFFFF', '#E9ECFA', '#B9C0DE'], glow: '#C9D2FF', pet: ['#FFE3EE', '#F49AC0', '#D9709F'], line: '#FFFFFF', lineOp: '.08' }
-    : { bg: ['#FBFAFF', '#F1F0FA'], edge: '#DEDCF0', edgeOp: '1', ink: '#252B5C', sub: '#6A6F99', acc: '#C2588F', dim: '#DCDAF0', rim: '#B7B2DC', moon: ['#FFFFFF', '#FBF6FF', '#D8D2EE'], glow: '#B9A8E6', pet: ['#FFF0F5', '#F7A8C6', '#E27AA6'], line: '#DEDCF0', lineOp: '1' };
+    : { bg: ['#FBFAFF', '#F1F0FA'], edge: '#DEDCF0', edgeOp: '1', ink: '#252B5C', sub: '#6A6F99', acc: '#C2588F', dim: '#4B4F8F', rim: '#8C86C4', moon: ['#FFFFFF', '#FBF6FF', '#D8D2EE'], glow: '#B9A8E6', pet: ['#FFF0F5', '#F7A8C6', '#E27AA6'], line: '#DEDCF0', lineOp: '1' };
   const W = 900, H = 118, cx = 74, cy = 59, r = 30;
   const steps = 14;
   const vals = Array.from({ length: steps + 1 }, (_, k) => litPath(cx, cy, r, f * k / steps)).join(';');
