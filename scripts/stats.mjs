@@ -90,8 +90,7 @@ text{font-family:${FONT}}
 </style>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P.bg[0]}"/><stop offset="1" stop-color="${P.bg[1]}"/></linearGradient><radialGradient id="pet" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="${PET[0]}"/><stop offset=".6" stop-color="${PET[1]}"/><stop offset="1" stop-color="${PET[2]}"/></radialGradient><clipPath id="cl"><rect width="${W}" height="${H}" rx="23"/></clipPath></defs>
 <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="23" fill="url(#bg)" stroke="${P.edge}" stroke-opacity="${P.edgeOp}" stroke-width="2"/>
-<text x="32" y="36" font-size="15" font-weight="700" fill="${P.ink}">Contributions</text>
-<text x="140" y="36" font-size="13" fill="${P.sub}">${cal.totalContributions} this year · ${days} active days</text>
+<text x="32" y="36"><tspan font-size="15" font-weight="700" fill="${P.ink}">Contributions</tspan><tspan dx="10" font-size="13" fill="${P.sub}">${cal.totalContributions} this year · ${days} active days</tspan></text>
 ${months}${dayLabels}${cells}${legend}
 <g clip-path="url(#cl)">${fallingPetals(W, H)}</g>
 </svg>`;
@@ -176,6 +175,6 @@ function combine(light, dark) {
 // New file names make GitHub's image cache fetch them fresh; bump the suffix whenever a card's design changes.
 const grid = combine(gridCard(user, false), gridCard(user, true));
 const streak = combine(streakCard(user, false), streakCard(user, true));
-for (const [name, svg] of [['contributions', grid], ['contributions-v2', grid], ['contributions-v3', grid], ['streak', streak], ['streak-v2', streak]]) writeFileSync(`${out}/${name}.svg`, svg);
+for (const [name, svg] of [['contributions', grid], ['contributions-v2', grid], ['contributions-v3', grid], ['contributions-v4', grid], ['streak', streak], ['streak-v2', streak]]) writeFileSync(`${out}/${name}.svg`, svg);
 
 console.log('Wrote the moonlit contribution grid and streak card, light and dark');
